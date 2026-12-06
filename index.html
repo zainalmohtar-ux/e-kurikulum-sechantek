@@ -70,16 +70,21 @@
         <div class="flex items-center gap-3">
             <!-- Lencana Rasmi Mini -->
             <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-royal-900 font-bold shadow">
-                <i data-lucide="shield" class="w-5 h-5"></i>
+                <i data-lucide="folder-check" class="w-5 h-5"></i>
             </div>
             <div>
-                <h1 class="font-bold text-sm tracking-wide leading-tight">SK SERI CHANTEK</h1>
-                <p class="text-[11px] text-gold-400 font-medium">UNIT KURIKULUM</p>
+                <h1 class="font-bold text-sm tracking-wide leading-tight">Fail Kurikulum <span class="text-gold-400" id="mobile-header-year">2026</span></h1>
+                <p class="text-[11px] text-slate-300 font-medium">SK Seri Chantek • Kump B</p>
             </div>
         </div>
-        <button onclick="toggleSidebar()" class="p-2 rounded-lg bg-royal-800 hover:bg-royal-700 text-white focus:outline-none">
-            <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
+        <div class="flex items-center gap-2">
+            <span id="readiness-badge-mobile" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold">
+                ✓ 85%
+            </span>
+            <button onclick="toggleSidebar()" class="p-2 rounded-lg bg-royal-800 hover:bg-royal-700 text-white focus:outline-none">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
     </header>
 
     <!-- Overlay Sidebar Mudah Alih -->
@@ -149,7 +154,7 @@
 
                 <button onclick="switchTab('data')" id="nav-data" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-royal-800/60 hover:text-white transition-all">
                     <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-400"></i>
-                    <span>Analisis PBD & Guru Kelas</span>
+                    <span>Pentaksiran & Sokongan</span>
                 </button>
             </nav>
 
@@ -208,9 +213,13 @@
             <div class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-30 no-print">
                 <div>
                     <h1 id="page-title" class="text-xl font-bold text-slate-900">Papan Pemuka Kurikulum</h1>
-                    <p id="page-subtitle" class="text-xs text-slate-500 mt-0.5">SK Seri Chantek (JBA0010) • Parit Sulong, 83500 Batu Pahat, Johor</p>
+                    <p id="page-subtitle" class="text-xs text-slate-500 mt-0.5">SK Seri Chantek (JBA0010) • Kumpulan B (Johor) • Parit Sulong, Batu Pahat</p>
                 </div>
                 <div class="flex items-center gap-2.5 self-start sm:self-auto">
+                    <span id="readiness-badge-desktop" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200" title="Peratusan Kesediaan Fail & Dokumentasi Kurikulum">
+                        <i data-lucide="check-square" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>85% Siap</span>
+                    </span>
                     <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-royal-50 text-royal-800 text-xs font-semibold border border-royal-100">
                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-royal-600"></i>
                         <span id="current-date-badge">Sesi 2026</span>
@@ -238,184 +247,173 @@
             </div>
 
             <!-- Bekas Paparan Modul -->
-            <div class="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+            <div class="p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto space-y-6">
 
                 <!-- ========================================== -->
                 <!-- MODUL 1: PAPAN PEMUKA (DASHBOARD)          -->
                 <!-- ========================================== -->
                 <section id="tab-dashboard" class="tab-content space-y-6 fade-in">
-                    <!-- Kad Statistik Utama -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <!-- Kad Statistik KPI -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <!-- Kad 1: Mesyuarat -->
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-shadow relative overflow-hidden">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mesyuarat Kurikulum</p>
-                                    <h3 class="text-2xl font-extrabold text-slate-900 mt-1" id="stat-mesyuarat">2 / 4</h3>
-                                    <p class="text-xs text-emerald-600 font-medium mt-1 flex items-center gap-1">
-                                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                                        <span id="stat-mesyuarat-sub">2 Selesai, 2 Akan Datang</span>
-                                    </p>
-                                </div>
-                                <div class="p-3 rounded-xl bg-royal-50 text-royal-700">
-                                    <i data-lucide="users-round" class="w-6 h-6"></i>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm card-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mesyuarat Kurikulum</span>
+                                <div class="w-9 h-9 rounded-xl bg-royal-50 text-royal-700 flex items-center justify-center">
+                                    <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
                                 </div>
                             </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
-                                <div id="bar-mesyuarat" class="bg-royal-600 h-full rounded-full" style="width: 50%"></div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="stat-mesyuarat" class="text-2xl font-extrabold text-slate-900">2 / 4</span>
+                                <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Aktif</span>
+                            </div>
+                            <p id="stat-mesyuarat-sub" class="text-xs text-slate-500 mt-1.5">2 Selesai, 2 Akan Datang</p>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
+                                <div id="bar-mesyuarat" class="bg-royal-600 h-full rounded-full transition-all" style="width: 50%"></div>
                             </div>
                         </div>
 
                         <!-- Kad 2: Penghantaran e-RPH -->
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-shadow">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Penyerahan e-RPH</p>
-                                    <div class="flex items-baseline gap-2 mt-1">
-                                        <h3 class="text-2xl font-extrabold text-slate-900" id="stat-erph">96.4%</h3>
-                                        <button onclick="openErphModal()" class="admin-only hidden text-[11px] text-royal-600 hover:underline font-semibold no-print">Edit</button>
-                                    </div>
-                                    <p class="text-xs text-slate-500 font-medium mt-1" id="stat-erph-sub">27 daripada 28 guru hantar</p>
-                                </div>
-                                <div class="p-3 rounded-xl bg-amber-50 text-gold-600">
-                                    <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm card-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Penyerahan e-RPH</span>
+                                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
                                 </div>
                             </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
-                                <div id="bar-erph" class="bg-gold-500 h-full rounded-full" style="width: 96.4%"></div>
+                            <div class="flex items-baseline justify-between">
+                                <span id="stat-erph" class="text-2xl font-extrabold text-slate-900">96.4%</span>
+                                <button onclick="openErphModal()" class="admin-only hidden text-[11px] font-semibold text-royal-700 hover:underline no-print">Edit</button>
+                            </div>
+                            <p id="stat-erph-sub" class="text-xs text-slate-500 mt-1.5">27 daripada 28 guru hantar</p>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
+                                <div id="bar-erph" class="bg-emerald-500 h-full rounded-full transition-all" style="width: 96.4%"></div>
                             </div>
                         </div>
 
-                        <!-- Kad 3: Status Pencerapan PdPc -->
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-shadow">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pencerapan PdPc</p>
-                                    <h3 class="text-2xl font-extrabold text-slate-900 mt-1" id="stat-pencerapan">0%</h3>
-                                    <p class="text-xs text-royal-600 font-medium mt-1" id="stat-pencerapan-sub">0/0 Guru Selesai</p>
-                                </div>
-                                <div class="p-3 rounded-xl bg-emerald-50 text-emerald-600">
-                                    <i data-lucide="eye" class="w-6 h-6"></i>
+                        <!-- Kad 3: Pencerapan PdPc -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm card-shadow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pencerapan PdPc</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                    <i data-lucide="eye" class="w-5 h-5"></i>
                                 </div>
                             </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
-                                <div id="bar-pencerapan" class="bg-emerald-500 h-full rounded-full" style="width: 0%"></div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="stat-pencerapan" class="text-2xl font-extrabold text-slate-900">80%</span>
+                                <span class="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Fasa 1</span>
+                            </div>
+                            <p id="stat-pencerapan-sub" class="text-xs text-slate-500 mt-1.5">8/10 Guru Selesai Fasa 1</p>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
+                                <div id="bar-pencerapan" class="bg-gold-500 h-full rounded-full transition-all" style="width: 80%"></div>
                             </div>
                         </div>
 
-                        <!-- Kad 4: Tarikh Penting / Peperiksaan -->
-                        <div class="bg-gradient-to-br from-royal-800 to-royal-900 rounded-2xl p-5 text-white shadow-md card-shadow relative overflow-hidden">
-                            <div class="relative z-10">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="inline-block px-2 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] font-bold uppercase tracking-wider">Tarikh Penting PBD & UASA</span>
-                                    <button onclick="openPbdModal()" class="admin-only hidden px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 text-white text-[10px] font-semibold no-print">Edit</button>
+                        <!-- Kad 4: Tarikh Penting PBD / UASA -->
+                        <div class="bg-gradient-to-br from-royal-800 to-royal-900 p-5 rounded-2xl text-white shadow-sm card-shadow relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-gold-400 uppercase tracking-wider">Tarikh Penting PBD</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openPbdModal()" class="admin-only hidden text-[11px] font-semibold bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-md text-gold-300 no-print">Edit</button>
+                                    <i data-lucide="bell-ring" class="w-5 h-5 text-gold-400"></i>
                                 </div>
-                                <h3 id="pbd-title-display" class="text-lg font-bold mt-2 leading-snug">Pelaporan PBD & UASA</h3>
-                                <p class="text-xs text-royal-200 mt-1 flex items-center gap-1.5">
-                                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-gold-400"></i>
-                                    <span id="pbd-date-display">14 - 25 Okt 2026 (Fasa 2)</span>
-                                </p>
-                                <p class="text-[11px] text-slate-300 mt-3 pt-2 border-t border-royal-700/80">
-                                    Penyelaras: <span id="pbd-pic-display" class="text-gold-300 font-semibold">En. Naim Siddiqi bin Muhd Suhimi</span>
-                                </p>
                             </div>
-                            <i data-lucide="award" class="w-20 h-20 text-white/5 absolute -bottom-2 -right-2"></i>
+                            <h3 id="pbd-title-display" class="text-base font-bold leading-snug">Pelaporan PBD & UASA</h3>
+                            <p id="pbd-date-display" class="text-xs text-slate-300 mt-1">14 - 25 Okt 2026 (Fasa 2)</p>
+                            <div class="mt-3 pt-2.5 border-t border-royal-700/70 flex items-center justify-between text-[11px]">
+                                <span class="text-gold-400 font-medium truncate">SU: <span id="pbd-pic-display">En. Naim Siddiqi bin Muhd Suhimi</span></span>
+                                <button onclick="switchTab('pencerapan')" class="underline hover:text-gold-300 no-print shrink-0 ml-1">Lihat</button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Bahagian Bawah Dashboard: Senarai Semak Tugasan & Ringkasan Panitia -->
+                    <!-- Grid Utama Dashboard: Senarai Semak SU & Info Sekolah -->
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <!-- Senarai Semak Tugasan Segera SU Kurikulum -->
-                        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow flex flex-col">
-                            <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <!-- Senarai Semak Tugasan SU Kurikulum -->
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                                 <div>
-                                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                                        <i data-lucide="list-todo" class="w-5 h-5 text-royal-600"></i>
-                                        <span>Senarai Semak Tugasan SU Kurikulum (<span id="todo-su-short">Pn. Puspawati</span>)</span>
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">Tandakan tugasan yang telah selesai dilaksanakan.</p>
+                                    <h3 class="font-bold text-slate-900 text-base">Senarai Semak Tugasan Setiausaha Kurikulum</h3>
+                                    <p class="text-xs text-slate-500">Tandakan tugasan yang telah selesai dilaksanakan.</p>
                                 </div>
-                                <span id="todo-counter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-royal-50 text-royal-700 self-start">0/0 Selesai</span>
+                                <span id="todo-counter" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-royal-50 text-royal-700 self-start">
+                                    0/0 Selesai
+                                </span>
                             </div>
-                            <div id="todo-list" class="p-5 divide-y divide-slate-100 flex-1">
+
+                            <!-- Borang Tambah Tugasan -->
+                            <form onsubmit="addTodo(event)" class="admin-only hidden flex gap-2 mb-4 no-print">
+                                <input type="text" id="new-todo-input" placeholder="Tambah tugasan baharu Setiausaha Kurikulum..." required
+                                    class="flex-1 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-royal-600">
+                                <select id="new-todo-priority" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 focus:outline-none">
+                                    <option value="Segera">Segera</option>
+                                    <option value="Sederhana">Sederhana</option>
+                                </select>
+                                <button type="submit" class="px-4 py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span class="hidden sm:inline">Tambah</span>
+                                </button>
+                            </form>
+
+                            <div id="todo-list" class="divide-y divide-slate-100">
                                 <!-- Dijana oleh JS -->
                             </div>
-                            <form onsubmit="addTodo(event)" class="admin-only hidden p-4 bg-slate-50/80 border-t border-slate-100 flex flex-col sm:flex-row gap-2 no-print rounded-b-2xl">
-                                <input type="text" id="new-todo-input" placeholder="Tambah tugasan baharu Setiausaha Kurikulum..." class="flex-1 px-3.5 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-royal-600 focus:outline-none bg-white">
-                                <div class="flex gap-2">
-                                    <select id="new-todo-priority" class="px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-none">
-                                        <option value="Segera">Segera</option>
-                                        <option value="Sederhana">Sederhana</option>
-                                    </select>
-                                    <button type="submit" class="px-4 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-colors shrink-0">
-                                        <i data-lucide="plus" class="w-4 h-4"></i>
-                                        <span>Tambah</span>
-                                    </button>
-                                </div>
-                            </form>
                         </div>
 
-                        <!-- Ringkasan Status Dokumen Panitia & JK Induk -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5 flex flex-col justify-between">
-                            <div>
-                                <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                                    <i data-lucide="pie-chart" class="w-5 h-5 text-gold-500"></i>
-                                    <span>Status Fail Panitia & Pentadbiran</span>
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Pelan Strategik / OPPM & Kewangan PCG</p>
-
-                                <div class="mt-4 space-y-3.5" id="panitia-summary-bars">
-                                    <!-- Dijana oleh JS -->
+                        <!-- Kad Info Jawatankuasa Induk & Profil Sekolah -->
+                        <div class="space-y-6">
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                        <i data-lucide="award" class="w-4 h-4 text-gold-500"></i>
+                                        <span>Barisan Pentadbir & JK Induk</span>
+                                    </h3>
+                                    <div class="flex items-center gap-1.5">
+                                        <button onclick="openSchoolProfileModal()" class="admin-only hidden text-[11px] font-semibold text-royal-700 bg-royal-50 hover:bg-royal-100 px-2 py-0.5 rounded-md no-print">Edit Profil</button>
+                                        <span id="profile-code-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-100">JBA0010</span>
+                                    </div>
                                 </div>
-
-                                <!-- Maklumat Rasmi Sekolah & Barisan Pentadbir -->
-                                <div class="mt-5 pt-4 border-t border-slate-100">
-                                    <div class="flex items-center justify-between mb-2.5">
-                                        <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Barisan Pentadbir & JK Induk</h4>
-                                        <div class="flex items-center gap-1.5">
-                                            <button onclick="openSchoolProfileModal()" class="admin-only hidden px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold no-print">Edit Profil</button>
-                                            <span id="profile-code-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-100">JBA0010</span>
+                                <div class="space-y-2.5 text-xs">
+                                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 text-[10px] uppercase font-semibold">Guru Besar (Pengerusi)</p>
+                                        <p id="disp-gb" class="font-bold text-slate-800 mt-0.5">EN. ZAINAL BIN MOHTAR</p>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 text-[10px] uppercase font-semibold">GPK Pentadbiran (Timb. Pengerusi)</p>
+                                        <p id="disp-gpk1" class="font-bold text-slate-800 mt-0.5">PN. HJH. ROZITA BINTI KAMARI</p>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                            <p class="text-slate-400 text-[10px] uppercase font-semibold">GPK HEM</p>
+                                            <p id="disp-gpkhem" class="font-bold text-slate-800 mt-0.5 leading-snug">EN. MOHD HANIF BIN KADIS</p>
+                                        </div>
+                                        <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                            <p class="text-slate-400 text-[10px] uppercase font-semibold">GPK Kokurikulum</p>
+                                            <p id="disp-gpkkoko" class="font-bold text-slate-800 mt-0.5 leading-snug">EN. SHAHRUN RAZI BIN TAWFEK AHMAD</p>
                                         </div>
                                     </div>
-                                    <ul class="space-y-2 text-xs">
-                                        <li class="flex justify-between items-start gap-2">
-                                            <span class="text-slate-500 shrink-0">Guru Besar:</span>
-                                            <span id="disp-gb" class="font-bold text-slate-900 text-right">EN. ZAINAL BIN MOHTAR</span>
-                                        </li>
-                                        <li class="flex justify-between items-start gap-2">
-                                            <span class="text-slate-500 shrink-0">GPK Pentadbiran:</span>
-                                            <span id="disp-gpk1" class="font-semibold text-slate-800 text-right">PN. HJH. ROZITA BINTI KAMARI</span>
-                                        </li>
-                                        <li class="flex justify-between items-start gap-2">
-                                            <span class="text-slate-500 shrink-0">GPK HEM:</span>
-                                            <span id="disp-gpkhem" class="font-semibold text-slate-800 text-right">EN. MOHD HANIF BIN KADIS</span>
-                                        </li>
-                                        <li class="flex justify-between items-start gap-2">
-                                            <span class="text-slate-500 shrink-0">GPK Kokurikulum:</span>
-                                            <span id="disp-gpkkoko" class="font-semibold text-slate-800 text-right">EN. SHAHRUN RAZI BIN TAWFEK AHMAD</span>
-                                        </li>
-                                        <li class="flex justify-between items-start gap-2 pt-1.5 border-t border-slate-100">
-                                            <span class="text-slate-500 shrink-0">SU Kurikulum:</span>
-                                            <span id="disp-su" class="font-bold text-royal-800 text-right">PN. PUSPAWATI BINTI PARNI</span>
-                                        </li>
-                                        <li class="flex justify-between items-start gap-2">
-                                            <span class="text-slate-500 shrink-0">SU PBD & UASA:</span>
-                                            <span id="disp-supbd" class="font-semibold text-slate-800 text-right">EN. NAIM SIDDIQI BIN MUHD SUHIMI</span>
-                                        </li>
-                                    </ul>
-                                    <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600 space-y-0.5">
-                                        <p id="disp-school-header" class="font-semibold text-slate-800">SK Seri Chantek (Kod: JBA0010 | Daftar: JA037)</p>
+                                    <div class="p-2.5 rounded-xl bg-royal-50/70 border border-royal-100">
+                                        <p class="text-royal-700 text-[10px] uppercase font-bold">Setiausaha Unit Kurikulum</p>
+                                        <p id="disp-su" class="font-bold text-royal-900 mt-0.5">PN. PUSPAWATI BINTI PARNI</p>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 text-[10px] uppercase font-semibold">Setiausaha PBD & UASA</p>
+                                        <p id="disp-supbd" class="font-bold text-slate-800 mt-0.5">EN. NAIM SIDDIQI BIN MUHD SUHIMI</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+                                        <p class="font-semibold text-slate-700" id="disp-school-header">SK SERI CHANTEK (Kod & Daftar: JBA0010 / JA037)</p>
                                         <p id="disp-school-address">Parit Sentang Batu, Parit Sulong, 83500 Batu Pahat, Johor</p>
-                                        <p id="disp-school-contact" class="text-royal-700 font-medium">Tel: 07-4185818 • E-mel: jba0010@moe.gov.my</p>
+                                        <p id="disp-school-contact">Tel: 07-4185818 • E-mel: jba0010@moe.gov.my</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="mt-5 pt-3 border-t border-slate-100 no-print">
-                                <button onclick="switchTab('panitia')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
-                                    <span>Lihat Direktori Penuh (19 Jawatan)</span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                </button>
+                            <!-- Ringkasan Status Fail Panitia -->
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
+                                <h3 class="font-bold text-slate-900 text-sm mb-3">Status Fail & Pelan Strategik Panitia</h3>
+                                <div id="panitia-summary-bars" class="space-y-3">
+                                    <!-- Dijana oleh JS -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -584,22 +582,19 @@ c) Program intervensi PLaN dan Pemulihan Khas diperkasakan bagi mengurangkan mur
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow overflow-hidden">
                         <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                             <div>
-                                <h3 class="font-bold text-slate-900 text-base">Direktori Ketua Panitia & Penyelaras Kurikulum (19 Jawatan)</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Klik pada lencana status untuk menukar status (Lengkap / Dalam Semakan / Belum Hantar).</p>
+                                <h3 class="font-bold text-slate-900 text-base">Direktori Ketua Panitia & Penyelaras Unit Kurikulum</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Senarai lengkap 19 jawatan rasmi JK Kurikulum SK Seri Chantek (JBA0010) beserta surat lantikan 1-klik.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 no-print">
-                                <div class="relative">
-                                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-                                    <input type="text" id="panitia-search" onkeyup="renderPanitia()" placeholder="Cari jawatan / nama guru..." class="pl-9 pr-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-royal-600 focus:outline-none">
-                                </div>
+                                <input type="text" id="panitia-search" onkeyup="renderPanitia()" placeholder="Cari panitia / nama guru..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-royal-600 focus:outline-none">
                                 <select id="panitia-filter" onchange="renderPanitia()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-none">
-                                    <option value="ALL">Semua Kategori (19)</option>
-                                    <option value="Ketua Panitia">Ketua Panitia (10)</option>
-                                    <option value="Penyelaras">Penyelaras & SU (9)</option>
+                                    <option value="ALL">Semua Kategori</option>
+                                    <option value="Ketua Panitia">Ketua Panitia</option>
+                                    <option value="Penyelaras">Penyelaras</option>
                                 </select>
                                 <button onclick="openPanitiaModal()" class="admin-only hidden px-3.5 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
-                                    <i data-lucide="user-plus" class="w-4 h-4"></i>
-                                    <span>Tambah</span>
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Tambah Jawatan</span>
                                 </button>
                             </div>
                         </div>
@@ -608,12 +603,12 @@ c) Program intervensi PLaN dan Pemulihan Khas diperkasakan bagi mengurangkan mur
                             <table class="w-full text-left border-collapse">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
-                                        <th class="py-3.5 px-4">Jawatan / Panitia & Deskripsi Tugas</th>
+                                        <th class="py-3.5 px-4">Panitia / Jawatan & Bidang Tugas</th>
                                         <th class="py-3.5 px-4">Nama Guru Dilantik</th>
                                         <th class="py-3.5 px-4">Kategori</th>
-                                        <th class="py-3.5 px-4 text-center">Fail / Pelan (OPPM)</th>
-                                        <th class="py-3.5 px-4 text-center">Kewangan PCG / Rekod</th>
-                                        <th class="py-3.5 px-4 text-center no-print">Surat Lantikan</th>
+                                        <th class="py-3.5 px-4 text-center">Fail / OPPM</th>
+                                        <th class="py-3.5 px-4 text-center">Kewangan PCG</th>
+                                        <th class="py-3.5 px-4 text-center no-print">Lantikan</th>
                                         <th class="admin-only hidden py-3.5 px-4 text-right no-print">Tindakan</th>
                                     </tr>
                                 </thead>
@@ -716,85 +711,143 @@ c) Program intervensi PLaN dan Pemulihan Khas diperkasakan bagi mengurangkan mur
                 <!-- MODUL 5: TAKWIM & MUAT TURUN DOKUMEN       -->
                 <!-- ========================================== -->
                 <section id="tab-takwim" class="tab-content hidden space-y-6 fade-in">
-                    <!-- Kad Kalendar 12 Bulan Takwim Kurikulum (Kumpulan B - Johor) -->
+                    <!-- Kad Kalendar 12 Bulan Takwim Kurikulum (Inspirasi Fail HEM / Kurikulum Kumpulan B) -->
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5 sm:p-6">
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 no-print">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-md bg-royal-50 text-royal-800 border border-royal-200 text-[11px] font-bold">KUMPULAN B • JOHOR</span>
-                                    <h3 class="font-bold text-slate-900 text-base">Kalendar Takwim Unit Kurikulum (12 Bulan)</h3>
+                        <!-- Bar Tajuk & Pilihan Tahun -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 no-print">
+                            <div class="flex items-center gap-3">
+                                <button onclick="switchTab('fail')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-royal-800 text-xs font-bold flex items-center gap-1 transition-colors">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    <span>Dokumen</span>
+                                </button>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-200 text-[11px] font-bold">KUMPULAN B</span>
+                                        <h3 id="takwim-card-title" class="font-extrabold text-slate-900 text-base sm:text-lg">Takwim Kurikulum 2026</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-500">Kalendar 12 bulan + mesyuarat & program rasmi SK Seri Chantek</p>
                                 </div>
-                                <p class="text-xs text-slate-500 mt-1">Tarikh mesyuarat dipautkan automatik dari tab Mesyuarat; klik mana-mana tarikh dalam Mod Pentadbir untuk menanda acara/cuti.</p>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <select id="takwim-year-select" onchange="changeTakwimYear(this.value)" class="px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50 text-slate-800 focus:outline-none">
-                                    <option value="2026" selected>Sesi 2026</option>
-                                    <option value="2027">Sesi 2027</option>
-                                </select>
-                                <button onclick="downloadTakwimWord()" class="px-3.5 py-2 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
-                                    <i data-lucide="file-down" class="w-4 h-4 text-gold-400"></i>
-                                    <span>Muat Turun Word</span>
-                                </button>
-                                <button onclick="printReport()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-royal-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
-                                    <i data-lucide="printer" class="w-4 h-4"></i>
-                                    <span>Cetak A4</span>
-                                </button>
+                            <select id="takwim-year-select" onchange="changeTakwimYear(this.value)" class="px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50 text-slate-800 focus:outline-none self-start sm:self-auto">
+                                <option value="2026" selected>Sesi 2026</option>
+                                <option value="2027">Sesi 2027</option>
+                            </select>
+                        </div>
+
+                        <!-- Grid 4 Butang Utama 2x2 (Word, Cetak A4, Sunting teks, Fail Penuh) -->
+                        <div class="grid grid-cols-2 gap-3 mt-4 no-print">
+                            <button onclick="downloadTakwimWord()" class="py-3 px-4 rounded-2xl bg-royal-800 hover:bg-royal-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all">
+                                <i data-lucide="arrow-down-to-line" class="w-4 h-4 text-gold-400"></i>
+                                <span>Word</span>
+                            </button>
+                            <button onclick="printReport()" class="py-3 px-4 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all">
+                                <i data-lucide="printer" class="w-4 h-4"></i>
+                                <span>Cetak A4</span>
+                            </button>
+                            <button onclick="toggleTakwimTextEditor()" class="py-3 px-4 rounded-2xl bg-slate-50 hover:bg-slate-100 text-royal-900 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="pencil" class="w-4 h-4 text-amber-500"></i>
+                                <span>Sunting teks</span>
+                            </button>
+                            <button onclick="downloadFullIndukWord()" class="py-3 px-4 rounded-2xl bg-slate-50 hover:bg-slate-100 text-royal-900 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="library" class="w-4 h-4 text-royal-700"></i>
+                                <span>Fail Penuh</span>
+                            </button>
+                        </div>
+
+                        <!-- Panel Sunting Teks Catatan Kaki Kalendar (Boleh dibuka melalui butang Sunting teks) -->
+                        <div id="takwim-text-editor-panel" class="hidden mt-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 no-print">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-bold text-slate-800">Sunting Catatan Rasmi Cuti & Sesi Persekolahan Kalendar:</label>
+                                <button onclick="toggleTakwimTextEditor()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">Tutup</button>
                             </div>
+                            <textarea id="takwim-footnote-input" rows="2" oninput="updateTakwimFootnote(this.value)" class="w-full p-2.5 border border-slate-200 rounded-xl text-xs bg-white focus:ring-2 focus:ring-royal-600 focus:outline-none">Cuti Kumpulan B (Johor): Cuti Penggal 1, Cuti Pertengahan Tahun, Cuti Penggal 2 & Cuti Akhir Persekolahan tertakluk kepada Takwim KPM / JPN Johor. Cuti perayaan & negeri mengikut pengumuman rasmi.</textarea>
                         </div>
 
                         <!-- Bar Info Pautan Mesyuarat -->
-                        <div class="mt-4 p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950 no-print">
+                        <div class="mt-4 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950 no-print">
                             <div class="flex items-center gap-2">
                                 <i data-lucide="calendar-range" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                                <span>Tarikh mesyuarat diambil secara automatik daripada tab <strong>Mesyuarat</strong>; cuti persekolahan mengikut takwim <strong>Kumpulan B (Johor)</strong>.</span>
+                                <span>Tarikh mesyuarat diambil dari tab <strong>Mesyuarat</strong>; cuti ikut <strong>Kumpulan B</strong>.</span>
                             </div>
-                            <button onclick="switchTab('mesyuarat')" class="px-3 py-1 rounded-lg bg-white hover:bg-amber-100 text-royal-800 font-bold border border-amber-300 text-[11px] self-start sm:self-auto shrink-0">
+                            <button onclick="switchTab('mesyuarat')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-royal-800 font-bold border border-amber-300 text-xs self-start sm:self-auto shrink-0 shadow-2xs">
                                 Buka Mesyuarat
                             </button>
                         </div>
 
-                        <!-- Paparan Rasmi Kalendar 12 Bulan -->
+                        <!-- Paparan Rasmi Helaian Kalendar 12 Bulan -->
                         <div id="takwim-calendar-sheet" class="mt-5 p-4 sm:p-6 rounded-2xl border border-slate-200 bg-white">
-                            <div class="text-center mb-5">
-                                <p class="text-[11px] font-bold tracking-widest text-slate-500 uppercase">UNIT PENGURUSAN KURIKULUM • SK SERI CHANTEK (JBA0010)</p>
-                                <h2 id="cal-main-heading" class="text-base sm:text-lg font-extrabold text-royal-900 uppercase mt-0.5">TAKWIM UNIT KURIKULUM 2026</h2>
-                                <p id="cal-sub-heading" class="text-[11px] text-slate-600 mt-0.5">Kumpulan B (Johor & negeri selain Kedah, Kelantan & Terengganu • Isnin–Jumaat)</p>
+                            <div class="text-center mb-4">
+                                <p class="text-[10px] font-bold tracking-widest text-slate-400 uppercase" id="cal-top-label">UNIT PENGURUSAN KURIKULUM • SK SERI CHANTEK • 2026</p>
+                                <h4 id="cal-main-heading" class="text-base sm:text-lg font-extrabold text-slate-900 uppercase mt-0.5">TAKWIM UNIT KURIKULUM 2026</h4>
+                                <p id="cal-sub-heading" class="text-[11px] text-slate-500 mt-0.5">Kumpulan B (negeri selain Kedah, Kelantan & Terengganu • Isnin–Jumaat) • Sesi 2026</p>
                             </div>
 
-                            <!-- Grid 12 Bulan (3 Lajur x 4 Baris) -->
-                            <div id="calendar-12-months-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Grid 12 Bulan (3 Lajur x 4 Baris pada Desktop/Tablet) -->
+                            <div id="calendar-12-months-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                                 <!-- Dijana oleh JS -->
                             </div>
 
-                            <!-- Petunjuk Warna (Legend) -->
-                            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-slate-700">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-3.5 h-3.5 rounded bg-amber-500 inline-block"></span>
-                                    <span>Mesyuarat Kurikulum</span>
+                            <!-- Petunjuk Warna & Nota Kaki Rasmi -->
+                            <div class="mt-4 pt-3 border-t border-slate-200 space-y-2">
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-700">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-amber-500 inline-block"></span> Mesyuarat Kurikulum</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-royal-800 inline-block"></span> Program Kurikulum / UASA</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-orange-100 border border-orange-300 inline-block"></span> Cuti persekolahan</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-rose-100 border border-rose-300 inline-block"></span> Cuti umum</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Hujung minggu</span>
                                 </div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-3.5 h-3.5 rounded bg-royal-800 inline-block"></span>
-                                    <span>Program Kurikulum / UASA</span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-3.5 h-3.5 rounded bg-orange-100 border border-orange-300 inline-block"></span>
-                                    <span>Cuti Persekolahan</span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-3.5 h-3.5 rounded bg-rose-100 border border-rose-300 inline-block"></span>
-                                    <span>Cuti Umum</span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-200 inline-block"></span>
-                                    <span>Hujung Minggu (Sabtu & Ahad)</span>
-                                </div>
+                                <p id="cal-footnote-display" class="text-[10px] text-slate-500 leading-relaxed">
+                                    Cuti Kumpulan B (Johor): Cuti Penggal 1, Cuti Pertengahan Tahun, Cuti Penggal 2 & Cuti Akhir Persekolahan tertakluk kepada Takwim KPM / JPN Johor. Cuti perayaan & negeri mengikut pengumuman rasmi.
+                                </p>
                             </div>
-                            <p id="cal-footnote" class="text-[10px] text-slate-500 mt-2 leading-relaxed">
-                                Cuti Kumpulan B (Johor): Cuti Penggal 1, Cuti Pertengahan Tahun, Cuti Penggal 2 & Cuti Akhir Tahun mengikut kalendar akademik KPM. Tarikh tertakluk kepada pindaan pekeliling KPM / JPN Johor.
-                            </p>
+
+                            <div class="mt-5 pt-3 border-t border-dashed border-slate-300 text-center">
+                                <p class="text-[10px] font-bold tracking-widest text-slate-400 uppercase" id="cal-bottom-label">UNIT PENGURUSAN KURIKULUM • SK SERI CHANTEK • 2026</p>
+                                <p class="text-xs font-extrabold text-slate-800 uppercase mt-0.5" id="cal-bottom-heading">JADUAL MESYUARAT & PROGRAM KURIKULUM 2026</p>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- Senarai Acara Utama Takwim & Templat Dokumen Pantas -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                        <i data-lucide="database-zap" class="w-4 h-4 text-royal-700"></i>
+                                        <span>Pelaporan Data (Sekolah / PPD / JPN / KPM)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Penyelarasan data pentaksiran & pelaporan kurikulum berpusat.</p>
+                                </div>
+                                <button onclick="openDataAgencyModal()" class="admin-only hidden px-2.5 py-1 bg-royal-700 hover:bg-royal-800 text-white text-[11px] font-semibold rounded-lg no-print">
+                                    + Data
+                                </button>
+                            </div>
+                            <div id="data-agency-list" class="space-y-3">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                        <i data-lucide="handshake" class="w-4 h-4 text-gold-600"></i>
+                                        <span>Kerjasama Unit Sokongan & Program Khas</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Jadual waktu, PSS/NILAM, Pemulihan, Transisi, MBMMBI, HIP & STEM.</p>
+                                </div>
+                                <button onclick="openSupportUnitModal()" class="admin-only hidden px-2.5 py-1 bg-royal-700 hover:bg-royal-800 text-white text-[11px] font-semibold rounded-lg no-print">
+                                    + Unit
+                                </button>
+                            </div>
+                            <div id="support-units-list" class="space-y-3">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bahagian 3: Direktori Guru Kelas (Tahun 1 - Tahun 6) & Pautan Kerja Pantas -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <!-- Senarai Acara Utama Takwim -->
                         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
@@ -1060,6 +1113,34 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
             </div>
         </main>
     </div>
+
+    <!-- Bar Navigasi Bawah Mudah Alih (Mobile Bottom Navigation seperti Contoh) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 px-1 py-1.5 grid grid-cols-6 gap-0.5 shadow-lg no-print">
+        <button onclick="switchTab('dashboard')" id="bnav-dashboard" class="bnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-royal-800 font-bold">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Utama</span>
+        </button>
+        <button onclick="switchTab('panitia')" id="bnav-panitia" class="bnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Panitia</span>
+        </button>
+        <button onclick="switchTab('mesyuarat')" id="bnav-mesyuarat" class="bnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Mesyuarat</span>
+        </button>
+        <button onclick="switchTab('pencerapan')" id="bnav-pencerapan" class="bnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">PdPc</span>
+        </button>
+        <button onclick="switchTab('takwim')" id="bnav-takwim" class="bnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Takwim</span>
+        </button>
+        <button onclick="switchTab('fail')" id="bnav-fail" class="bnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Dokumen</span>
+        </button>
+    </nav>
 
     <!-- ========================================== -->
     <!-- MODAL-MODAL INTERAKTIF                     -->
@@ -1698,6 +1779,87 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
         </div>
     </div>
 
+    <!-- Modal Tambah/Edit Pelaporan Data Kurikulum (Sekolah/PPD/JPN/KPM) -->
+    <div id="modal-data-agency" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Pelaporan Data Kurikulum & Pentaksiran</h3>
+            <form onsubmit="saveDataAgency(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="da-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Laporan / Data</label>
+                    <input type="text" id="da-title" placeholder="cth: Pengisian Skor UASA & PBD Akhir Tahun" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Peringkat / Agensi</label>
+                        <select id="da-agency" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Sekolah / Pentadbir">Sekolah / Pentadbir</option>
+                            <option value="PPD Batu Pahat">PPD Batu Pahat</option>
+                            <option value="JPN Johor">JPN Johor</option>
+                            <option value="KPM (SPPB / IDME)">KPM (SPPB / IDME)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tarikh Akhir / Berkala</label>
+                        <input type="text" id="da-due" placeholder="cth: 25 Okt 2026" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pegawai Penyelaras</label>
+                        <input type="text" id="da-pic" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status Penghantaran</label>
+                        <select id="da-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Selesai">Selesai</option>
+                            <option value="Dalam Tindakan">Dalam Tindakan</option>
+                            <option value="Belum">Belum</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-data-agency')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Kerjasama Unit Sokongan & Program Khas -->
+    <div id="modal-support-unit" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Kerjasama Unit Sokongan & Program Khas</h3>
+            <form onsubmit="saveSupportUnit(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="su-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Unit / Program Khas Kurikulum</label>
+                    <input type="text" id="su-unit" placeholder="cth: Pusat Sumber Sekolah (PSS) & NILAM" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Penyelaras Dilantik</label>
+                    <input type="text" id="su-pic" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Fokus Kerjasama & Penyelarasan</label>
+                    <input type="text" id="su-focus" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Status Penyelarasan</label>
+                    <select id="su-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                        <option value="Aktif & Selaras">Aktif & Selaras</option>
+                        <option value="Dalam Pelaksanaan">Dalam Pelaksanaan</option>
+                        <option value="Perancangan">Perancangan</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-support-unit')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ========================================== -->
     <!-- LOGIK JAVASCRIPT UTAMA                     -->
     <!-- ========================================== -->
@@ -1783,6 +1945,7 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                 { id: 7, title: 'Ujian Akhir Sesi Akademik (UASA) & Pelaporan PBD Fasa 2', date: '14 – 25 Okt 2026', pic: 'En. Naim Siddiqi bin Muhd Suhimi', status: 'Akan Datang' }
             ],
             calendarYear: 2026,
+            calendarFootnote: 'Cuti Kumpulan B (Johor): Cuti Penggal 1, Cuti Pertengahan Tahun, Cuti Penggal 2 & Cuti Akhir Persekolahan tertakluk kepada Takwim KPM / JPN Johor. Cuti perayaan & negeri mengikut pengumuman rasmi.',
             calendarMarks: {
                 '2026-01-01': { type: 'cuti_umum', note: 'Tahun Baharu 2026' },
                 '2026-02-17': { type: 'cuti_umum', note: 'Tahun Baharu Cina' },
@@ -1878,6 +2041,20 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                 { id: 3, title: 'Sistem SPLKPM (Latihan Dalam Perkhidmatan)', url: 'https://splkpm.moe.gov.my' },
                 { id: 4, title: 'Google Drive Induk Kurikulum SK Seri Chantek', url: 'https://drive.google.com' }
             ],
+            dataAgencyReports: [
+                { id: 1, title: 'Pelaporan Tahap Penguasaan PBD (SPPB / IDME)', agency: 'KPM (SPPB / IDME)', due: 'Pertengahan & Akhir Sesi', pic: 'En. Naim Siddiqi bin Muhd Suhimi', status: 'Dalam Tindakan' },
+                { id: 2, title: 'Analisis Data UASA & Headcount Murid Tahap 2', agency: 'PPD Batu Pahat', due: 'November 2026', pic: 'En. Naim Siddiqi & En. Ghozahar', status: 'Dalam Tindakan' },
+                { id: 3, title: 'Data Saringan & Pelepasan Literasi Numerasi (PLaN)', agency: 'JPN Johor', due: 'Jun & Oktober 2026', pic: 'Pn. Norizan binti Mohd Yusof', status: 'Selesai' },
+                { id: 4, title: 'Verifikasi Data Kurikulum dalam EMIS / SK@S Standard 4', agency: 'Sekolah / Pentadbir', due: 'Berkala (Bulanan)', pic: 'En. Mohamad Azzrul Ariff & Cik Hjh. Farah', status: 'Selesai' }
+            ],
+            supportUnits: [
+                { id: 1, unit: 'Jawatankuasa Jadual Waktu & Guru Ganti', pic: 'Pn. Hjh. Rozita binti Kamari (GPKP)', focus: 'Penyelarasan peruntukan masa minimum KSSR, jadual induk & jadual waktu kelas.', status: 'Aktif & Selaras' },
+                { id: 2, unit: 'Pusat Sumber Sekolah (PSS) & Program NILAM', pic: 'Pn. Norizan binti Mohd Yusof & En. Naim Siddiqi', focus: 'Pengintegrasian waktu NILAM dalam jadual BM/BI, pengkatalogan bahan & sudut bacaan.', status: 'Aktif & Selaras' },
+                { id: 3, unit: 'Unit Pemulihan Khas (Intervensi 3M)', pic: 'Pn. Mahyun binti Ma\'arof', focus: 'Penyelarasan jadual keluar masuk kelas pemulihan bersama guru BM & Matematik.', status: 'Aktif & Selaras' },
+                { id: 4, unit: 'Program Transisi Tahun 1 (PTTS 2.0)', pic: 'Pn. Kamaliah binti Saaban (Penyelaras Tahun 1)', focus: 'Pelaksanaan fasa penyesuaian & kesediaan murid Tahun 1 sebelum PdP KSSR bermula.', status: 'Aktif & Selaras' },
+                { id: 5, unit: 'Program MBMMBI & Highly Immersive Programme (HIP)', pic: 'Cik Nur Mahira & Cik Nur Mujiezah', focus: 'Memartabatkan Bahasa Melayu & memperkukuh penguasaan Bahasa Inggeris merentas aktiviti.', status: 'Aktif & Selaras' },
+                { id: 6, unit: 'Program Pembudayaan STEM & Smart Centre', pic: 'Pn. Nor Hazlila binti Basiran & En. Mohd Harith', focus: 'Integrasi Sains, Matematik, RBT & penggunaan makmal/Smart Centre dalam PdPc.', status: 'Dalam Pelaksanaan' }
+            ],
             absentIds: []
         };
 
@@ -1951,6 +2128,16 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                 activeBtn.classList.remove('text-slate-300');
             }
 
+            document.querySelectorAll('.bnav-btn').forEach(btn => {
+                btn.classList.remove('text-royal-800', 'font-bold', 'bg-royal-50');
+                btn.classList.add('text-slate-500');
+            });
+            const activeBnav = document.getElementById(`bnav-${tabId}`);
+            if (activeBnav) {
+                activeBnav.classList.add('text-royal-800', 'font-bold', 'bg-royal-50');
+                activeBnav.classList.remove('text-slate-500');
+            }
+
             const titles = {
                 dashboard: 'Papan Pemuka Kurikulum',
                 mesyuarat: 'Pengurusan Mesyuarat & Minit',
@@ -1959,7 +2146,7 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                 takwim: 'Takwim Unit Kurikulum & Templat Dokumen',
                 fail: 'Pengurusan Fail Induk, SPI & Dokumentasi',
                 intervensi: 'Program Kecemerlangan Akademik & Intervensi',
-                data: 'Analisis Data PBD, Guru Kelas & Pautan Pantas'
+                data: 'Pentaksiran, Analisis Data & Sokongan Kurikulum'
             };
             document.getElementById('page-title').textContent = titles[tabId] || 'e-Kurikulum SK Seri Chantek';
 
@@ -2163,6 +2350,18 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                     </div>
                 </div>
             `;
+
+            // Kira Peratusan Kesediaan Fail Induk Keseluruhan (seperti lencana % pada contoh)
+            const fTotal = (appData.failInduk || []).length || 1;
+            const fDone = (appData.failInduk || []).filter(f => f.status === 'Lengkap').length;
+            const tTotal = (appData.todos || []).length || 1;
+            const tDone = (appData.todos || []).filter(t => t.done).length;
+            const readinessPct = Math.round(((fDone / fTotal) * 0.4 + (oppmLengkap / pTotal) * 0.3 + (tDone / tTotal) * 0.3) * 100);
+
+            const badgeDesktop = document.getElementById('readiness-badge-desktop');
+            const badgeMobile = document.getElementById('readiness-badge-mobile');
+            if (badgeDesktop) badgeDesktop.innerHTML = `<i data-lucide="check-square" class="w-3.5 h-3.5 text-emerald-600"></i><span>${readinessPct}% Siap</span>`;
+            if (badgeMobile) badgeMobile.textContent = `✓ ${readinessPct}%`;
         }
 
         function renderTodos() {
@@ -2681,57 +2880,6 @@ SK Seri Chantek, Batu Pahat.`;
             a.click();
             URL.revokeObjectURL(url);
             showToast(`Surat Lantikan ${item.subject} dimuat turun.`);
-        }
-
-        function renderPanitia() {
-            const query = (document.getElementById('panitia-search')?.value || '').toLowerCase();
-            const catFilter = document.getElementById('panitia-filter')?.value || 'ALL';
-            const tbody = document.getElementById('panitia-table-body');
-
-            const filtered = appData.panitia.filter(p => {
-                const matchText = p.subject.toLowerCase().includes(query) ||
-                                  p.head.toLowerCase().includes(query) ||
-                                  (p.desc && p.desc.toLowerCase().includes(query));
-                const matchCat = catFilter === 'ALL' || p.category === catFilter;
-                return matchText && matchCat;
-            });
-
-            tbody.innerHTML = filtered.map(p => `
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                    <td class="py-3.5 px-4">
-                        <div class="font-bold text-slate-900">${p.subject}</div>
-                        ${p.desc ? `<div class="text-[11px] text-slate-500 mt-0.5 max-w-md">${p.desc}</div>` : ''}
-                    </td>
-                    <td class="py-3.5 px-4 font-semibold text-slate-800">${p.head}</td>
-                    <td class="py-3.5 px-4">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-medium ${p.category === 'Ketua Panitia' ? 'bg-royal-50 text-royal-700 border border-royal-100' : 'bg-amber-50 text-amber-800 border border-amber-100'}">
-                            ${p.category}
-                        </span>
-                    </td>
-                    <td class="py-3.5 px-4 text-center">
-                        <button onclick="cyclePanitiaField(${p.id}, 'oppm')" title="${isAdmin ? 'Klik untuk tukar status' : 'Status Fail/OPPM'}"
-                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isAdmin ? 'cursor-pointer transition-transform active:scale-95' : 'cursor-default'} ${getStatusBadge(p.oppm)}">
-                            ${p.oppm}
-                        </button>
-                    </td>
-                    <td class="py-3.5 px-4 text-center">
-                        <button onclick="cyclePanitiaField(${p.id}, 'pcg')" title="${isAdmin ? 'Klik untuk tukar status' : 'Status PCG'}"
-                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isAdmin ? 'cursor-pointer transition-transform active:scale-95' : 'cursor-default'} ${getStatusBadge(p.pcg)}">
-                            ${p.pcg}
-                        </button>
-                    </td>
-                    ${isAdmin ? `
-                    <td class="py-3.5 px-4 text-right no-print">
-                        <button onclick="editPanitia(${p.id})" class="p-1.5 text-slate-400 hover:text-royal-700 rounded-lg" title="Edit Maklumat">
-                            <i data-lucide="pencil" class="w-4 h-4"></i>
-                        </button>
-                        <button onclick="deletePanitia(${p.id})" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg" title="Padam">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </td>` : ''}
-                </tr>
-            `).join('');
-            lucide.createIcons();
         }
 
         function cyclePanitiaField(id, field) {
@@ -3403,6 +3551,21 @@ SK Seri Chantek, Batu Pahat.`;
             renderCalendar12Months();
         }
 
+        function toggleTakwimTextEditor() {
+            const panel = document.getElementById('takwim-text-editor-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            const input = document.getElementById('takwim-footnote-input');
+            if (input) input.value = appData.calendarFootnote || '';
+        }
+
+        function updateTakwimFootnote(val) {
+            appData.calendarFootnote = val;
+            saveData();
+            const disp = document.getElementById('cal-footnote-display');
+            if (disp) disp.textContent = val;
+        }
+
         function renderCalendar12Months() {
             const grid = document.getElementById('calendar-12-months-grid');
             if (!grid) return;
@@ -3411,32 +3574,39 @@ SK Seri Chantek, Batu Pahat.`;
             const yearSel = document.getElementById('takwim-year-select');
             if (yearSel) yearSel.value = String(year);
 
-            document.getElementById('cal-main-heading').textContent = `TAKWIM UNIT KURIKULUM ${year}`;
-            document.getElementById('cal-sub-heading').textContent = `Kumpulan B (Johor & negeri selain Kedah, Kelantan & Terengganu • Isnin–Jumaat) • Sesi ${year}`;
+            const spName = appData.schoolProfile?.name || 'SK SERI CHANTEK';
+            if (document.getElementById('takwim-card-title')) document.getElementById('takwim-card-title').textContent = `Takwim Kurikulum ${year}`;
+            if (document.getElementById('mobile-header-year')) document.getElementById('mobile-header-year').textContent = year;
+            if (document.getElementById('cal-top-label')) document.getElementById('cal-top-label').textContent = `UNIT PENGURUSAN KURIKULUM • ${spName} • ${year}`;
+            if (document.getElementById('cal-bottom-label')) document.getElementById('cal-bottom-label').textContent = `UNIT PENGURUSAN KURIKULUM • ${spName} • ${year}`;
+            if (document.getElementById('cal-bottom-heading')) document.getElementById('cal-bottom-heading').textContent = `JADUAL MESYUARAT & PROGRAM KURIKULUM ${year}`;
+            if (document.getElementById('cal-footnote-display')) document.getElementById('cal-footnote-display').textContent = appData.calendarFootnote || '';
 
-            // Gabungkan tarikh daripada tab Mesyuarat secara dinamik
+            document.getElementById('cal-main-heading').textContent = `TAKWIM UNIT KURIKULUM ${year}`;
+            document.getElementById('cal-sub-heading').textContent = `Kumpulan B (negeri selain Kedah, Kelantan & Terengganu • Isnin–Jumaat) • Sesi ${year}`;
+
+            // Peta tarikh mesyuarat dari tab Mesyuarat
             const dynamicMeetingMap = {};
-            appData.meetings.forEach(m => {
-                const key = parseMalayDateToKey(m.date);
-                if (key) dynamicMeetingMap[key] = m.title;
+            (appData.meetings || []).forEach(mt => {
+                const k = parseMalayDateToKey(mt.date);
+                if (k) dynamicMeetingMap[k] = mt.title;
             });
 
             let html = '';
             for (let m = 0; m < 12; m++) {
-                const firstDay = new Date(year, m, 1).getDay(); // 0=Ahad..6=Sabtu
-                const startOffset = (firstDay + 6) % 7; // Tukar supaya Isnin = 0, Ahad = 6
+                const firstDay = new Date(year, m, 1).getDay();
+                const startOffset = (firstDay === 0) ? 6 : firstDay - 1;
                 const daysInMonth = new Date(year, m + 1, 0).getDate();
 
                 let cellsHtml = '';
-                for (let empty = 0; empty < startOffset; empty++) {
+                for (let blank = 0; blank < startOffset; blank++) {
                     cellsHtml += `<div class="h-6"></div>`;
                 }
 
                 for (let d = 1; d <= daysInMonth; d++) {
                     const key = `${year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                    const dayOfWeek = (startOffset + d - 1) % 7; // 5=Sabtu, 6=Ahad
-                    const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
-
+                    const dayOfWeek = new Date(year, m, d).getDay();
+                    const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
                     const mark = appData.calendarMarks[key];
                     const dynMeetingTitle = dynamicMeetingMap[key];
 
@@ -3732,23 +3902,182 @@ SK Seri Chantek, Batu Pahat.`;
                     </div>
                 `).join('');
             }
+
+            const daList = document.getElementById('data-agency-list');
+            if (daList) {
+                daList.innerHTML = (appData.dataAgencyReports || []).map(d => `
+                    <div class="p-3 rounded-xl border border-slate-200/80 bg-slate-50/50 flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-100 text-[10px] font-bold">${d.agency}</span>
+                                <span class="text-[11px] text-slate-500">• ${d.due}</span>
+                            </div>
+                            <p class="font-bold text-slate-900 text-xs mt-1">${d.title}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Penyelaras: ${d.pic}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="cycleDataAgencyStatus(${d.id})" class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isAdmin ? 'cursor-pointer' : 'cursor-default'} ${getObsBadgeClass(d.status)}">
+                                ${d.status}
+                            </button>
+                            ${isAdmin ? `
+                            <button onclick="editDataAgency(${d.id})" class="p-1 text-slate-400 hover:text-royal-700 no-print" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="deleteDataAgency(${d.id})" class="p-1 text-slate-400 hover:text-red-600 no-print" title="Padam"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const suList = document.getElementById('support-units-list');
+            if (suList) {
+                suList.innerHTML = (appData.supportUnits || []).map(u => `
+                    <div class="p-3 rounded-xl border border-slate-200/80 bg-slate-50/50 flex items-start justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-slate-900 text-xs">${u.unit}</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">${u.focus}</p>
+                            <p class="text-[10px] text-royal-700 font-semibold mt-1">Penyelaras: ${u.pic}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                ${u.status}
+                            </span>
+                            ${isAdmin ? `
+                            <button onclick="editSupportUnit(${u.id})" class="p-1 text-slate-400 hover:text-royal-700 no-print" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="deleteSupportUnit(${u.id})" class="p-1 text-slate-400 hover:text-red-600 no-print" title="Padam"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
             lucide.createIcons();
+        }
+
+        function cycleDataAgencyStatus(id) {
+            if (!requireAdmin()) return;
+            const states = ['Belum', 'Dalam Tindakan', 'Selesai'];
+            const item = appData.dataAgencyReports.find(d => d.id === id);
+            if (item) {
+                item.status = states[(states.indexOf(item.status) + 1) % states.length];
+                saveData();
+                renderPbdAndClassData();
+            }
+        }
+
+        function openDataAgencyModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('da-id').value = '';
+            document.getElementById('da-title').value = '';
+            document.getElementById('da-agency').value = 'PPD Batu Pahat';
+            document.getElementById('da-due').value = '';
+            document.getElementById('da-pic').value = '';
+            document.getElementById('da-status').value = 'Dalam Tindakan';
+            openModal('modal-data-agency');
+        }
+
+        function editDataAgency(id) {
+            if (!requireAdmin()) return;
+            const item = appData.dataAgencyReports.find(d => d.id === id);
+            if (!item) return;
+            document.getElementById('da-id').value = item.id;
+            document.getElementById('da-title').value = item.title;
+            document.getElementById('da-agency').value = item.agency;
+            document.getElementById('da-due').value = item.due;
+            document.getElementById('da-pic').value = item.pic;
+            document.getElementById('da-status').value = item.status;
+            openModal('modal-data-agency');
+        }
+
+        function saveDataAgency(e) {
+            e.preventDefault();
+            const id = document.getElementById('da-id').value;
+            const payload = {
+                title: document.getElementById('da-title').value,
+                agency: document.getElementById('da-agency').value,
+                due: document.getElementById('da-due').value,
+                pic: document.getElementById('da-pic').value,
+                status: document.getElementById('da-status').value
+            };
+            if (id) {
+                const idx = appData.dataAgencyReports.findIndex(d => d.id == id);
+                if (idx !== -1) appData.dataAgencyReports[idx] = { ...appData.dataAgencyReports[idx], ...payload };
+            } else {
+                appData.dataAgencyReports.push({ id: Date.now(), ...payload });
+            }
+            saveData();
+            renderPbdAndClassData();
+            closeModal('modal-data-agency');
+            showToast('Rekod pelaporan data dikemaskini.');
+        }
+
+        function deleteDataAgency(id) {
+            if (!requireAdmin()) return;
+            appData.dataAgencyReports = appData.dataAgencyReports.filter(d => d.id !== id);
+            saveData();
+            renderPbdAndClassData();
+        }
+
+        function openSupportUnitModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('su-id').value = '';
+            document.getElementById('su-unit').value = '';
+            document.getElementById('su-pic').value = '';
+            document.getElementById('su-focus').value = '';
+            document.getElementById('su-status').value = 'Aktif & Selaras';
+            openModal('modal-support-unit');
+        }
+
+        function editSupportUnit(id) {
+            if (!requireAdmin()) return;
+            const item = appData.supportUnits.find(u => u.id === id);
+            if (!item) return;
+            document.getElementById('su-id').value = item.id;
+            document.getElementById('su-unit').value = item.unit;
+            document.getElementById('su-pic').value = item.pic;
+            document.getElementById('su-focus').value = item.focus;
+            document.getElementById('su-status').value = item.status;
+            openModal('modal-support-unit');
+        }
+
+        function saveSupportUnit(e) {
+            e.preventDefault();
+            const id = document.getElementById('su-id').value;
+            const payload = {
+                unit: document.getElementById('su-unit').value,
+                pic: document.getElementById('su-pic').value,
+                focus: document.getElementById('su-focus').value,
+                status: document.getElementById('su-status').value
+            };
+            if (id) {
+                const idx = appData.supportUnits.findIndex(u => u.id == id);
+                if (idx !== -1) appData.supportUnits[idx] = { ...appData.supportUnits[idx], ...payload };
+            } else {
+                appData.supportUnits.push({ id: Date.now(), ...payload });
+            }
+            saveData();
+            renderPbdAndClassData();
+            closeModal('modal-support-unit');
+            showToast('Rekod kerjasama unit sokongan dikemaskini.');
+        }
+
+        function deleteSupportUnit(id) {
+            if (!requireAdmin()) return;
+            appData.supportUnits = appData.supportUnits.filter(u => u.id !== id);
+            saveData();
+            renderPbdAndClassData();
         }
 
         function openPbdStatModal() {
             if (!requireAdmin()) return;
             document.getElementById('ps-id').value = '';
             document.getElementById('ps-subject').value = '';
-            document.getElementById('ps-total').value = 210;
-            document.getElementById('ps-pass').value = 190;
-            document.getElementById('ps-intervene').value = 20;
+            document.getElementById('ps-total').value = '210';
+            document.getElementById('ps-pass').value = '';
+            document.getElementById('ps-intervene').value = '';
             document.getElementById('ps-note').value = '';
             openModal('modal-pbd-stat');
         }
 
         function editPbdStat(id) {
             if (!requireAdmin()) return;
-            const item = appData.pbdStats.find(s => s.id === id);
+            const item = (appData.pbdStats || []).find(s => s.id === id);
             if (!item) return;
             document.getElementById('ps-id').value = item.id;
             document.getElementById('ps-subject').value = item.subject;
@@ -3792,7 +4121,7 @@ SK Seri Chantek, Batu Pahat.`;
 
         function editGuruKelas(id) {
             if (!requireAdmin()) return;
-            const item = appData.guruKelas.find(g => g.id === id);
+            const item = (appData.guruKelas || []).find(g => g.id === id);
             if (!item) return;
             document.getElementById('gk-id').value = item.id;
             document.getElementById('gk-class').value = item.className;
@@ -3818,7 +4147,7 @@ SK Seri Chantek, Batu Pahat.`;
             saveData();
             renderPbdAndClassData();
             closeModal('modal-guru-kelas');
-            showToast('Senarai guru kelas dikemaskini.');
+            showToast('Maklumat Guru Kelas dikemaskini.');
         }
 
         function openQuickLinkModal() {
