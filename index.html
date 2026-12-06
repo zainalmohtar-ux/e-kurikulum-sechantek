@@ -136,11 +136,26 @@
                     <i data-lucide="calendar-days" class="w-5 h-5 text-slate-400"></i>
                     <span>Takwim & Templat</span>
                 </button>
+
+                <button onclick="switchTab('fail')" id="nav-fail" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-royal-800/60 hover:text-white transition-all">
+                    <i data-lucide="folder-kanban" class="w-5 h-5 text-slate-400"></i>
+                    <span>Fail & Dokumentasi</span>
+                </button>
+
+                <button onclick="switchTab('intervensi')" id="nav-intervensi" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-royal-800/60 hover:text-white transition-all">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-slate-400"></i>
+                    <span>Program & Intervensi</span>
+                </button>
+
+                <button onclick="switchTab('data')" id="nav-data" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-royal-800/60 hover:text-white transition-all">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-400"></i>
+                    <span>Analisis PBD & Guru Kelas</span>
+                </button>
             </nav>
 
-            <!-- Maklumat Setiausaha & Butang Reset -->
-            <div class="p-4 border-t border-royal-800/80 bg-royal-950/40">
-                <div class="flex items-center gap-3 mb-3">
+            <!-- Maklumat Setiausaha, Sandaran Data & Butang Reset -->
+            <div class="p-4 border-t border-royal-800/80 bg-royal-950/40 space-y-2">
+                <div class="flex items-center gap-3 mb-2">
                     <div class="w-9 h-9 rounded-full bg-royal-700 border border-gold-400/50 flex items-center justify-center text-gold-400 font-bold text-xs shrink-0">
                         PP
                     </div>
@@ -149,8 +164,23 @@
                         <p class="text-[11px] text-gold-400 font-medium truncate">Setiausaha Unit Kurikulum</p>
                     </div>
                 </div>
-                <button onclick="resetAllData()" class="w-full py-2 px-3 rounded-lg bg-slate-800/80 hover:bg-red-900/60 text-slate-300 hover:text-red-200 text-xs font-medium flex items-center justify-center gap-2 transition-colors border border-slate-700/50">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="exportBackupJson()" class="py-1.5 px-2 rounded-lg bg-royal-800/90 hover:bg-royal-700 text-slate-200 text-[11px] font-medium flex items-center justify-center gap-1 transition-colors border border-royal-700" title="Muat Turun Sandaran Data">
+                        <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>Sandaran</span>
+                    </button>
+                    <button onclick="triggerImportJson()" class="py-1.5 px-2 rounded-lg bg-royal-800/90 hover:bg-royal-700 text-slate-200 text-[11px] font-medium flex items-center justify-center gap-1 transition-colors border border-royal-700" title="Pulihkan Data dari Fail JSON">
+                        <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span>Pulihkan</span>
+                    </button>
+                    <input type="file" id="import-json-input" accept=".json" onchange="handleImportJson(event)" class="hidden">
+                </div>
+                <button onclick="downloadFullIndukWord()" class="w-full py-2 px-3 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-gold-500/30">
+                    <i data-lucide="book-copy" class="w-3.5 h-3.5"></i>
+                    <span>Eksport Fail Induk Penuh</span>
+                </button>
+                <button onclick="resetAllData()" class="w-full py-1.5 px-3 rounded-lg bg-slate-800/80 hover:bg-red-900/60 text-slate-300 hover:text-red-200 text-[11px] font-medium flex items-center justify-center gap-1.5 transition-colors border border-slate-700/50">
+                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                     <span>Set Semula Data Asal</span>
                 </button>
             </div>
@@ -478,7 +508,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
                                 <div>
                                     <h3 class="font-bold text-slate-900">Rekod Minit Mesyuarat & Maklum Balas</h3>
-                                    <p class="text-xs text-slate-500">Pemantauan status minit mesyuarat dan tindakan panitia.</p>
+                                    <p class="text-xs text-slate-500">Pemantauan status minit mesyuarat, senarai kehadiran JK & tindakan panitia.</p>
                                 </div>
                                 <button onclick="openMeetingModal()" class="admin-only hidden px-3.5 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 self-start no-print">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
@@ -488,6 +518,60 @@
 
                             <div id="meetings-list" class="space-y-3.5">
                                 <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bahagian Bawah Mesyuarat: Penjana Draf Minit Mesyuarat Penuh & Kehadiran -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5 sm:p-6 no-print">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-200 text-[11px] font-bold">DOKUMEN RASMI</span>
+                                    <h3 class="font-bold text-slate-900 text-base">Penjana Draf Minit Mesyuarat JK Kurikulum & Borang Maklum Balas</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Tandakan kehadiran ahli JK Kurikulum dan isi keputusan agenda untuk menjana dokumen Word (.doc) lengkap.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="downloadMinitWord()" class="px-4 py-2 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="file-down" class="w-4 h-4 text-gold-400"></i>
+                                    <span>Muat Turun Minit & Maklum Balas (.DOC)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+                            <!-- Kiri: Senarai Semak Kehadiran Ahli JK -->
+                            <div class="lg:col-span-5 border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Senarai Kehadiran Ahli JK</h4>
+                                    <span id="attendance-counter" class="text-[11px] font-bold text-royal-700 bg-royal-50 px-2 py-0.5 rounded-full">0/0 Hadir</span>
+                                </div>
+                                <div id="meeting-attendance-list" class="max-h-72 overflow-y-auto divide-y divide-slate-200/70 pr-1 text-xs">
+                                    <!-- Dijana oleh JS -->
+                                </div>
+                            </div>
+
+                            <!-- Kanan: Butiran Keputusan Minit Mengikut Agenda -->
+                            <div class="lg:col-span-7 space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">1. Perutusan Pengerusi (Guru Besar)</label>
+                                    <textarea id="minit-ucapan" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">Pengerusi mengalu-alukan kehadiran semua ahli JK Kurikulum SK Seri Chantek dan menekankan pematuhan penghantaran e-RPH mingguan serta pemantapan PBD berterusan.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">2. Pengesahan Minit Mesyuarat Lalu (Pencadang & Penyokong)</label>
+                                    <input type="text" id="minit-sah" value="Dicadang oleh Pn. Norazilah binti Samuan dan disokong oleh En. Hasbun Nazli bin Komar." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">3. Perkara Berbangkit / Keputusan & Ketetapan Mesyuarat</label>
+                                    <textarea id="minit-keputusan" rows="4" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">a) Semua Ketua Panitia hendaklah mengemaskini Fail Induk & OPPM sebelum 30 Julai 2026.
+b) Pencerapan PdPc Fasa 2 akan diselaraskan oleh Cik Hjh. Farah Wahida binti Mohd Som bermula Ogos 2026.
+c) Program intervensi PLaN dan Pemulihan Khas diperkasakan bagi mengurangkan murid TP1 dan TP2 sebelum UASA.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">4. Hal-hal Lain & Penangguhan Mesyuarat</label>
+                                    <input type="text" id="minit-tutup" value="Mesyuarat ditangguhkan pada jam 4.15 petang dengan ucapan terima kasih daripada Pengerusi." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -529,6 +613,7 @@
                                         <th class="py-3.5 px-4">Kategori</th>
                                         <th class="py-3.5 px-4 text-center">Fail / Pelan (OPPM)</th>
                                         <th class="py-3.5 px-4 text-center">Kewangan PCG / Rekod</th>
+                                        <th class="py-3.5 px-4 text-center no-print">Surat Lantikan</th>
                                         <th class="admin-only hidden py-3.5 px-4 text-right no-print">Tindakan</th>
                                     </tr>
                                 </thead>
@@ -584,6 +669,42 @@
                                     </tr>
                                 </thead>
                                 <tbody id="pencerapan-table-body" class="divide-y divide-slate-100 text-xs">
+                                    <!-- Dijana oleh JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pemantauan Jadual Peperiksaan (UASA) & Pengisian PBD -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 text-base">Pemantauan Jadual Peperiksaan (UASA) & Pelaporan PBD</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">
+                                        SU PBD & UASA: En. Naim Siddiqi bin Muhd Suhimi
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Penyelarasan jadual pentaksiran berpusat/dalaman serta status pengisian tahap penguasaan (TP) PBD.</p>
+                            </div>
+                            <button onclick="openExamModal()" class="admin-only hidden px-3.5 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 self-start no-print">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Tambah Pentaksiran</span>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                                        <th class="py-3 px-4">Peperiksaan / Pentaksiran</th>
+                                        <th class="py-3 px-4">Sasaran Murid</th>
+                                        <th class="py-3 px-4">Tarikh Pelaksanaan</th>
+                                        <th class="py-3 px-4 text-center">Jadual & Kertas Soalan</th>
+                                        <th class="py-3 px-4 text-center">Pengisian PBD / Analisis</th>
+                                        <th class="admin-only hidden py-3 px-4 text-right no-print">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="exam-table-body" class="divide-y divide-slate-100 text-xs">
                                     <!-- Dijana oleh JS -->
                                 </tbody>
                             </table>
@@ -747,6 +868,190 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                                     <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-400"></i>
                                     <span>Salin Templat Memo</span>
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- MODUL 6: FAIL INDUK, SPI & DOKUMENTASI     -->
+                <!-- ========================================== -->
+                <section id="tab-fail" class="tab-content hidden space-y-6 fade-in">
+                    <!-- Ringkasan & Senarai Fail Induk Kurikulum -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Pengurusan Fail Induk Kurikulum & Rekod Pentadbiran</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Senarai fail rasmi Unit Kurikulum SK Seri Chantek (Kod Fail: JBA0010.600) untuk semakan pentadbir & nazir.</p>
+                            </div>
+                            <button onclick="openFailModal()" class="admin-only hidden px-3.5 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 self-start no-print">
+                                <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                                <span>Tambah Fail</span>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                                        <th class="py-3.5 px-4">No. Rujukan Fail</th>
+                                        <th class="py-3.5 px-4">Tajuk Fail & Kandungan Utama</th>
+                                        <th class="py-3.5 px-4">Tarikh Kemaskini</th>
+                                        <th class="py-3.5 px-4 text-center">Status Semakan</th>
+                                        <th class="admin-only hidden py-3.5 px-4 text-right no-print">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fail-table-body" class="divide-y divide-slate-100 text-xs">
+                                    <!-- Dijana oleh JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Rekod Pekeliling Ikhtisas (SPI) Berkaitan Kurikulum -->
+                        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                        <i data-lucide="book-marked" class="w-4 h-4 text-royal-700"></i>
+                                        <span>Surat Pekeliling Ikhtisas (SPI) Berkaitan</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Rujukan dasar KPM bagi pengurusan kurikulum & panitia.</p>
+                                </div>
+                                <button onclick="openSpiModal()" class="admin-only hidden px-3 py-1.5 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1 no-print">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>SPI</span>
+                                </button>
+                            </div>
+                            <div id="spi-list" class="space-y-3">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+
+                        <!-- Laporan Program Akademik & Data Pentadbir -->
+                        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-gold-600"></i>
+                                        <span>Laporan Program Akademik & Data Pentadbiran</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Rekod penghantaran laporan program & analisis data kepada pentadbir.</p>
+                                </div>
+                                <button onclick="openReportLogModal()" class="admin-only hidden px-3 py-1.5 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1 no-print">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>Laporan</span>
+                                </button>
+                            </div>
+                            <div id="report-log-list" class="space-y-3">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- MODUL 7: PROGRAM AKADEMIK & INTERVENSI     -->
+                <!-- ========================================== -->
+                <section id="tab-intervensi" class="tab-content hidden space-y-6 fade-in">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Program Kecemerlangan Akademik & Intervensi Murid</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Pemantauan pelaksanaan program sokongan akademik (PLaN, Pemulihan Khas, HIP, RTO j-QAF, Dialog Prestasi & Teknik Menjawab).</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 no-print">
+                                <select id="intervensi-filter" onchange="renderIntervensi()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-none">
+                                    <option value="ALL">Semua Kategori</option>
+                                    <option value="Intervensi Pemulihan">Intervensi & Pemulihan</option>
+                                    <option value="Kecemerlangan Akademik">Kecemerlangan Akademik</option>
+                                    <option value="Dialog Prestasi">Dialog Prestasi</option>
+                                </select>
+                                <button onclick="openIntervensiModal()" class="admin-only hidden px-3.5 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Tambah Program</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="intervensi-cards-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dijana oleh JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- MODUL 8: ANALISIS PBD, GURU KELAS & PAUTAN -->
+                <!-- ========================================== -->
+                <section id="tab-data" class="tab-content hidden space-y-6 fade-in">
+                    <!-- Bahagian 1: Analisis Headcount & Tahap Penguasaan (PBD) Subjek Teras -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-200 text-[11px] font-bold">DIALOG PRESTASI</span>
+                                    <h3 class="font-bold text-slate-900 text-base">Rumusan Pencapaian PBD & Headcount Mata Pelajaran Teras</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Perbandingan murid menguasai tahap minimum (TP3–TP6) berbanding murid intervensi (TP1–TP2).</p>
+                            </div>
+                            <button onclick="openPbdStatModal()" class="admin-only hidden px-3.5 py-2 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 self-start no-print">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Tambah Subjek</span>
+                            </button>
+                        </div>
+                        <div id="pbd-headcount-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dijana oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Bahagian 2: Direktori Guru Kelas (Tahun 1 - Tahun 6) & Pautan Kerja Pantas -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow overflow-hidden">
+                            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Direktori Guru Kelas SK Seri Chantek (Tahun 1 – 6)</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Penyelaras pelaporan PBD kelas & pengurusan rekod murid.</p>
+                                </div>
+                                <button onclick="openGuruKelasModal()" class="admin-only hidden px-3 py-1.5 bg-royal-700 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1 no-print">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>Kelas</span>
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+                                            <th class="py-3 px-4">Kelas</th>
+                                            <th class="py-3 px-4">Guru Kelas</th>
+                                            <th class="py-3 px-4">Penolong Guru Kelas</th>
+                                            <th class="admin-only hidden py-3 px-4 text-right no-print">Edit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="guru-kelas-tbody" class="divide-y divide-slate-100 text-xs">
+                                        <!-- Dijana oleh JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Pautan Pantas Kerja SU Kurikulum -->
+                        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                            <i data-lucide="external-link" class="w-4 h-4 text-royal-600"></i>
+                                            <span>Pautan Pantas Sistem & Drive</span>
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-0.5">Akses pantas portal rasmi KPM & Google Drive sekolah.</p>
+                                    </div>
+                                    <button onclick="openQuickLinkModal()" class="admin-only hidden px-2.5 py-1 bg-royal-700 hover:bg-royal-800 text-white text-[11px] font-semibold rounded-lg no-print">
+                                        + Pautan
+                                    </button>
+                                </div>
+                                <div id="quick-links-list" class="space-y-2.5">
+                                    <!-- Dijana oleh JS -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1122,15 +1427,285 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
         </div>
     </div>
 
+    <!-- Modal Tambah/Edit Jadual Peperiksaan & PBD -->
+    <div id="modal-exam" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 id="modal-exam-title" class="font-bold text-slate-900 text-base mb-1">Maklumat Peperiksaan & PBD</h3>
+            <form onsubmit="saveExam(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="ex-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Peperiksaan / Pentaksiran</label>
+                    <input type="text" id="ex-name" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sasaran Murid</label>
+                        <input type="text" id="ex-target" placeholder="cth: Tahun 4, 5 & 6" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tarikh Pelaksanaan</label>
+                        <input type="text" id="ex-date" placeholder="cth: 19 - 23 Okt 2026" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status Jadual & Soalan</label>
+                        <select id="ex-schedule-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Selesai">Selesai</option>
+                            <option value="Dalam Tindakan">Dalam Tindakan</option>
+                            <option value="Belum">Belum</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status Pengisian PBD</label>
+                        <select id="ex-pbd-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Selesai">Selesai</option>
+                            <option value="Dalam Tindakan">Dalam Tindakan</option>
+                            <option value="Belum">Belum</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-exam')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Fail Induk Kurikulum -->
+    <div id="modal-fail" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 id="modal-fail-title" class="font-bold text-slate-900 text-base mb-1">Maklumat Fail Induk Kurikulum</h3>
+            <form onsubmit="saveFail(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="f-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">No. Rujukan Fail</label>
+                        <input type="text" id="f-ref" placeholder="cth: JBA0010.600-1/1" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tarikh Kemaskini</label>
+                        <input type="text" id="f-updated" placeholder="cth: 10 Julai 2026" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Fail</label>
+                    <input type="text" id="f-title" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kandungan Utama</label>
+                    <input type="text" id="f-items" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Status Semakan</label>
+                    <select id="f-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                        <option value="Lengkap">Lengkap</option>
+                        <option value="Dalam Semakan">Dalam Semakan</option>
+                        <option value="Perlu Kemaskini">Perlu Kemaskini</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-fail')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Pekeliling Ikhtisas (SPI) -->
+    <div id="modal-spi" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Tambah Rekod Surat Pekeliling Ikhtisas</h3>
+            <form onsubmit="saveSpi(event)" class="space-y-3 mt-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. Rujukan SPI / Surat Siaran</label>
+                    <input type="text" id="spi-code" placeholder="cth: SPI KPM Bil. 4/2023" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk & Ringkasan Kandungan</label>
+                    <input type="text" id="spi-title" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-spi')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Laporan Program & Data Pentadbir -->
+    <div id="modal-report-log" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Tambah Laporan Program / Data Pentadbir</h3>
+            <form onsubmit="saveReportLog(event)" class="space-y-3 mt-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Laporan / Data</label>
+                    <input type="text" id="rl-title" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Penyedia / Panitia</label>
+                        <input type="text" id="rl-pic" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                        <select id="rl-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Disahkan Pentadbir">Disahkan Pentadbir</option>
+                            <option value="Dalam Semakan">Dalam Semakan</option>
+                            <option value="Belum Hantar">Belum Hantar</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-report-log')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Program Akademik & Intervensi -->
+    <div id="modal-intervensi" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 id="modal-intervensi-title" class="font-bold text-slate-900 text-base mb-1">Program Akademik & Intervensi</h3>
+            <form onsubmit="saveIntervensi(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="int-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Program / Intervensi</label>
+                    <input type="text" id="int-title" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+                        <select id="int-category" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Intervensi Pemulihan">Intervensi Pemulihan</option>
+                            <option value="Kecemerlangan Akademik">Kecemerlangan Akademik</option>
+                            <option value="Dialog Prestasi">Dialog Prestasi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Penyelaras</label>
+                        <input type="text" id="int-pic" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sasaran Murid</label>
+                        <input type="text" id="int-target" placeholder="cth: 18 Murid Tahap 1 (TP1-TP2)" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status Pelaksanaan</label>
+                        <select id="int-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                            <option value="Sedang Berjalan">Sedang Berjalan</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Perancangan">Perancangan</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Impak / Catatan Kemajuan</label>
+                    <input type="text" id="int-impact" placeholder="cth: 12/18 murid meningkat ke TP3" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-intervensi')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit/Tambah Analisis PBD Subjek Teras -->
+    <div id="modal-pbd-stat" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Rekod Analisis PBD & Headcount</h3>
+            <form onsubmit="savePbdStat(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="ps-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mata Pelajaran</label>
+                    <input type="text" id="ps-subject" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Murid</label>
+                        <input type="number" id="ps-total" min="1" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">TP3 – TP6</label>
+                        <input type="number" id="ps-pass" min="0" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">TP1 – TP2</label>
+                        <input type="number" id="ps-intervene" min="0" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Intervensi Panitia</label>
+                    <input type="text" id="ps-note" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-pbd-stat')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit/Tambah Guru Kelas -->
+    <div id="modal-guru-kelas" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Maklumat Guru Kelas</h3>
+            <form onsubmit="saveGuruKelas(event)" class="space-y-3 mt-3">
+                <input type="hidden" id="gk-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kelas</label>
+                    <input type="text" id="gk-class" placeholder="cth: 1 Cerdik" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Guru Kelas</label>
+                    <input type="text" id="gk-main" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Penolong Guru Kelas</label>
+                    <input type="text" id="gk-assist" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-guru-kelas')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Pautan Pantas -->
+    <div id="modal-quick-link" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Tambah Pautan Pantas</h3>
+            <form onsubmit="saveQuickLink(event)" class="space-y-3 mt-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Portal / Folder</label>
+                    <input type="text" id="ql-title" placeholder="cth: Google Drive Fail Kurikulum" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL / Pautan</label>
+                    <input type="url" id="ql-url" placeholder="https://..." required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-quick-link')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-royal-700 text-white rounded-xl hover:bg-royal-800">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ========================================== -->
     <!-- LOGIK JAVASCRIPT UTAMA                     -->
     <!-- ========================================== -->
     <script>
-        const STORAGE_KEY = 'ekurikulum_sksc_jba0010_v4';
+        const STORAGE_KEY = 'ekurikulum_sksc_jba0010_v5';
         const ADMIN_PASS = 'jba0010';
         let isAdmin = false;
 
-        // Data Asal Rasmi SK Seri Chantek (JBA0010)
         const defaultData = {
             schoolProfile: {
                 name: 'SK SERI CHANTEK',
@@ -1146,143 +1721,164 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                 email: 'jba0010@moe.gov.my',
                 address: 'Parit Sentang Batu, Parit Sulong, 83500 Batu Pahat, Johor'
             },
+            erph: { sent: 27, total: 28 },
             pbdInfo: {
                 title: 'Pelaporan PBD & UASA',
                 date: '14 - 25 Okt 2026 (Fasa 2)',
                 pic: 'En. Naim Siddiqi bin Muhd Suhimi'
             },
-            erph: { sent: 27, total: 28 },
             todos: [
-                { id: 1, text: 'Edar Notis Panggilan Mesyuarat JK Kurikulum Bil. 3 / 2026 kepada semua Ketua Panitia', priority: 'Segera', done: true },
-                { id: 2, text: 'Kumpul & semak Pelan Strategik / OPPM semua 10 Panitia Mata Pelajaran', priority: 'Segera', done: false },
-                { id: 3, text: 'Selaras jadual Pencerapan PdPc Fasa 2 bersama Cik Hjh. Farah Wahida', priority: 'Sederhana', done: false },
-                { id: 4, text: 'Kemaskini analisis data Dialog Prestasi bersama En. Ghozahar bin Ghozi', priority: 'Sederhana', done: true },
-                { id: 5, text: 'Sediakan draf jadual induk UASA & semakan pengisian PBD bersama En. Naim Siddiqi', priority: 'Segera', done: false }
+                { id: 1, text: 'Edar surat panggilan Mesyuarat JK Kurikulum Bil. 3/2026', priority: 'Segera', done: false },
+                { id: 2, text: 'Kumpul maklum balas minit mesyuarat daripada semua 11 Ketua Panitia', priority: 'Segera', done: false },
+                { id: 3, text: 'Kemaskini Fail Induk Kurikulum (JBA0010.600) & senarai SPI terkini', priority: 'Sederhana', done: true },
+                { id: 4, text: 'Selaras jadual Pencerapan PdPc Fasa 2 bersama Cik Hjh. Farah Wahida', priority: 'Sederhana', done: false },
+                { id: 5, text: 'Semak rumusan laporan Program PLaN dan Pemulihan Khas untuk Dialog Prestasi', priority: 'Segera', done: true }
             ],
             meetings: [
-                { id: 1, title: 'Mesyuarat JK Kurikulum Bil. 1 / 2026', date: '12 Jan 2026', status: 'Selesai', feedback: '10/10 panitia telah hantar maklum balas & minit disahkan.' },
-                { id: 2, title: 'Mesyuarat JK Kurikulum Bil. 2 / 2026', date: '18 Mei 2026', status: 'Selesai', feedback: 'Minit diedarkan. Pemantauan intervensi PLaN & Pemulihan berjalan.' },
-                { id: 3, title: 'Mesyuarat JK Kurikulum Bil. 3 / 2026', date: '15 Julai 2026', status: 'Dalam Tindakan', feedback: 'Notis panggilan disediakan; menunggu pembentangan analisis PBD.' },
-                { id: 4, title: 'Mesyuarat JK Kurikulum Bil. 4 / 2026', date: '04 Nov 2026', status: 'Belum Bermula', feedback: 'Dijadualkan selepas selesai UASA & pelaporan PBD akhir tahun.' }
+                { id: 1, title: 'Mesyuarat Jawatankuasa Kurikulum Bil. 1 / 2026', date: '12 Jan 2026', status: 'Selesai', feedback: 'Minit disahkan & 11/11 panitia hantar maklum balas lengkap.' },
+                { id: 2, title: 'Mesyuarat Jawatankuasa Kurikulum Bil. 2 / 2026', date: '15 Apr 2026', status: 'Selesai', feedback: 'Semua perancangan intervensi PBD & UPSA telah diselaraskan.' },
+                { id: 3, title: 'Mesyuarat Jawatankuasa Kurikulum Bil. 3 / 2026', date: '15 Julai 2026', status: 'Dalam Tindakan', feedback: 'Notis panggilan sedang diedarkan kepada semua ahli jawatankuasa.' },
+                { id: 4, title: 'Mesyuarat Jawatankuasa Kurikulum Bil. 4 / 2026', date: '11 Nov 2026', status: 'Belum Bermula', feedback: 'Post-mortem UASA, PBD Akhir Tahun & Perancangan 2027.' }
             ],
             panitia: [
-                { id: 1, subject: 'Ketua Panitia Bahasa Melayu', head: 'CIK NUR MAHIRA BINTI MOHAMAD ROBANI', desc: 'Mempengerusikan panitia Bahasa Melayu & merancang program intervensi literasi.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 2, subject: 'Ketua Panitia Bahasa Inggeris', head: 'CIK NUR MUJIEZAH BINTI MUHYIDIN', desc: 'Memimpin pelaksanaan program HIP (Highly Immersive Programme) & PdPc BI.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 3, subject: 'Ketua Panitia Matematik', head: 'PN. NORAZILAH BINTI SAMUAN', desc: 'Mempengerusikan mesyuarat panitia & merancang pelan strategik peningkatan Matematik.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Dalam Semakan' },
-                { id: 4, subject: 'Ketua Panitia Sains', head: 'PN. NOR HAZLILA BINTI BASIRAN', desc: 'Memimpin perancangan PdPc Sains, mengurus bilik sains & keselamatan radas.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 5, subject: 'Ketua Panitia Pendidikan Islam', head: 'PN. SALBIAH BINTI BUANG', desc: 'Menyelaras kurikulum Pendidikan Islam, pelaksanaan Kem Bestari Solat & Kem Cemerlang Jawi.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 6, subject: 'Ketua Panitia Sejarah', head: 'PN. PUSPAWATI BINTI PARNI', desc: 'Merancang pelaksanaan kurikulum Sejarah Tahap 2 & menyelaras kajian kes.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 7, subject: 'Ketua Panitia RBT', head: 'EN. HASBUN NAZLI BIN KOMAR', desc: 'Menyelaras kurikulum Reka Bentuk dan Teknologi serta mengurus bengkel RBT.', category: 'Ketua Panitia', oppm: 'Dalam Semakan', pcg: 'Lengkap' },
-                { id: 8, subject: 'Ketua Panitia Pendidikan Jasmani', head: 'EN. MOHD HARITH BIN ABDUL RAHIM', desc: 'Menyelaras RPT Pendidikan Jasmani & Kesihatan serta mengurus stor sukan.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Dalam Semakan' },
-                { id: 9, subject: 'Ketua Panitia Pendidikan Seni Visual', head: 'PN. SITI FATIMAH BINTI AHMAD', desc: 'Menyelaras aktiviti Pendidikan Seni Visual & mengurus keperluan bahan seni.', category: 'Ketua Panitia', oppm: 'Dalam Semakan', pcg: 'Lengkap' },
-                { id: 10, subject: 'Ketua Panitia Bahasa Arab', head: 'PN. KAMALIAH BINTI SAABAN', desc: 'Memimpin perancangan PdPc Bahasa Arab & menyelaras aktiviti pengukuhan.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 11, subject: 'Setiausaha Unit Kurikulum', head: 'PN. PUSPAWATI BINTI PARNI', desc: 'Mengurus mesyuarat Jawatankuasa Kurikulum Sekolah & menyediakan minit mesyuarat.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 12, subject: 'Setiausaha PBD dan UASA', head: 'EN. NAIM SIDDIQI BIN MUHD SUHIMI', desc: 'Menyelaras Pentaksiran Bilik Darjah (PBD) dan Ujian Akhir Sesi Akademik (UASA).', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 1, subject: 'Setiausaha Unit Kurikulum', head: 'PN. PUSPAWATI BINTI PARNI', desc: 'Mengurus mesyuarat JK Kurikulum Sekolah, menyediakan minit mesyuarat & fail induk.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 2, subject: 'Panitia Bahasa Melayu', head: 'CIK NUR MAHIRA BINTI MOHAMAD ROBANI', desc: 'Mempengerusikan panitia BM, merancang program intervensi literasi & minggu bahasa.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 3, subject: 'Panitia Bahasa Inggeris', head: 'CIK NUR MUJIEZAH BINTI MUHYIDIN', desc: 'Memimpin pelaksanaan program HIP (Highly Immersive Programme) & kurikulum BI.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 4, subject: 'Panitia Matematik', head: 'PN. NORAZILAH BINTI SAMUAN', desc: 'Mempengerusikan mesyuarat panitia, merancang pelan strategik peningkatan numerasi.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Dalam Semakan' },
+                { id: 5, subject: 'Panitia Sains', head: 'PN. NOR HAZLILA BINTI BASIRAN', desc: 'Memimpin perancangan PdPc Sains, mengurus bilik sains & keselamatan radas.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 6, subject: 'Panitia Pendidikan Islam', head: 'PN. SALBIAH BINTI BUANG', desc: 'Menyelaras kurikulum Pendidikan Islam, Kem Bestari Solat & Kem Cemerlang Jawi.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 7, subject: 'Panitia Sejarah', head: 'PN. PUSPAWATI BINTI PARNI', desc: 'Merancang pelaksanaan kurikulum Sejarah Tahap 2 & kajian kes sejarah.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 8, subject: 'Panitia RBT', head: 'EN. HASBUN NAZLI BIN KOMAR', desc: 'Menyelaras kurikulum Reka Bentuk dan Teknologi & mengurus bengkel RBT.', category: 'Ketua Panitia', oppm: 'Dalam Semakan', pcg: 'Lengkap' },
+                { id: 9, subject: 'Panitia Pendidikan Jasmani & Kesihatan', head: 'EN. MOHD HARITH BIN ABDUL RAHIM', desc: 'Menyelaras RPT PJK & mengurus stor sukan serta alatan PdPc.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 10, subject: 'Panitia Pendidikan Seni Visual', head: 'PN. SITI FATIMAH BINTI AHMAD', desc: 'Menyelaras aktiviti PSV & mengurus keperluan bahan seni murid.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Dalam Semakan' },
+                { id: 11, subject: 'Panitia Bahasa Arab', head: 'PN. KAMALIAH BINTI SAABAN', desc: 'Memimpin perancangan PdPc Bahasa Arab & aktiviti pengukuhan kosa kata.', category: 'Ketua Panitia', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 12, subject: 'Setiausaha PBD dan UASA', head: 'EN. NAIM SIDDIQI BIN MUHD SUHIMI', desc: 'Menyelaras Pentaksiran Bilik Darjah (PBD) & Ujian Akhir Sesi Akademik (UASA).', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
                 { id: 13, subject: 'Penyelaras Dialog Prestasi', head: 'EN. GHOZAHAR BIN GHOZI', desc: 'Menyediakan analisis data pencapaian murid & menyelaras sesi Dialog Prestasi.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
                 { id: 14, subject: 'Penyelaras Pencerapan dan Semakan', head: 'CIK HJH. FARAH WAHIDA BINTI MOHD SOM', desc: 'Menyediakan jadual pencerapan PdPc guru (SK@S Standard 4) & semakan buku.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
                 { id: 15, subject: 'Penyelaras Sivik', head: 'CIK NUR MAHIRA BINTI MOHAMAD ROBANI', desc: 'Menyelaras penerapan nilai teras pendidikan sivik dalam mata pelajaran teras.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 16, subject: 'Penyelaras JDT FC', head: 'EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN', desc: 'Menyelaras program kerjasama pembangunan bola sepak akar umbi JDT FC.', category: 'Penyelaras', oppm: 'Dalam Semakan', pcg: 'Lengkap' },
-                { id: 17, subject: 'Penyelaras PLaN', head: 'PN. NORIZAN BINTI MOHD YUSOF', desc: 'Melaksanakan tugas dan tanggungjawab sebagai Penyelaras PLaN di bawah kurikulum.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 18, subject: 'Guru Pemulihan', head: 'PN. MAHYUN BINTI MA\'AROF', desc: 'Melaksanakan tugas dan tanggungjawab sebagai Guru Pemulihan Khas.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
-                { id: 19, subject: 'Penyelaras RTO (j-QAF)', head: 'PN. SITI FATIMAH BINTI AHMAD', desc: 'Menyelaras pelaksanaan program RTO j-QAF & aktiviti pemulihan jawi/al-Quran.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' }
+                { id: 16, subject: 'Penyelaras JDT FC (Pendidikan)', head: 'EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN', desc: 'Menyelaras program kerjasama pembangunan bola sepak akar umbi JDT FC.', category: 'Penyelaras', oppm: 'Dalam Semakan', pcg: 'Lengkap' },
+                { id: 17, subject: 'Penyelaras PLaN', head: 'PN. NORIZAN BINTI MOHD YUSOF', desc: 'Melaksanakan tugas & tanggungjawab sebagai Penyelaras Program Literasi & Numerasi.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 18, subject: 'Guru Pemulihan Khas', head: 'PN. MAHYUN BINTI MA\'AROF', desc: 'Melaksanakan kelas intervensi pemulihan 3M bagi murid belum menguasai.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' },
+                { id: 19, subject: 'Penyelaras RTO (j-QAF)', head: 'PN. SITI FATIMAH BINTI AHMAD', desc: 'Menyelaras pelaksanaan program RTO j-QAF & aktiviti pemulihan jawi/Al-Quran.', category: 'Penyelaras', oppm: 'Lengkap', pcg: 'Lengkap' }
             ],
             pencerapan: [
-                { id: 1, teacher: 'CIK NUR MAHIRA BINTI MOHAMAD ROBANI', subject: 'Bahasa Melayu', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '14 Apr 2026', fasa2: 'Dijadualkan', tarikhFasa2: '15 Sept 2026', buku: 'Selesai', tarikhBuku: '20 Mei 2026' },
-                { id: 2, teacher: 'CIK NUR MUJIEZAH BINTI MUHYIDIN', subject: 'Bahasa Inggeris', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '16 Apr 2026', fasa2: 'Dijadualkan', tarikhFasa2: '17 Sept 2026', buku: 'Selesai', tarikhBuku: '22 Mei 2026' },
-                { id: 3, teacher: 'PN. NORAZILAH BINTI SAMUAN', subject: 'Matematik', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '21 Apr 2026', fasa2: 'Belum', tarikhFasa2: 'Okt 2026', buku: 'Selesai', tarikhBuku: '25 Mei 2026' },
-                { id: 4, teacher: 'PN. NOR HAZLILA BINTI BASIRAN', subject: 'Sains', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '23 Apr 2026', fasa2: 'Selesai', tarikhFasa2: '03 Sept 2026', buku: 'Selesai', tarikhBuku: '28 Mei 2026' },
-                { id: 5, teacher: 'PN. SALBIAH BINTI BUANG', subject: 'Pendidikan Islam', observer: 'EN. MOHD HANIF BIN KADIS (GPK HEM)', fasa1: 'Selesai', tarikhFasa1: '05 Mei 2026', fasa2: 'Dijadualkan', tarikhFasa2: '22 Sept 2026', buku: 'Selesai', tarikhBuku: '10 Jun 2026' },
-                { id: 6, teacher: 'PN. PUSPAWATI BINTI PARNI', subject: 'Sejarah', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '07 Mei 2026', fasa2: 'Selesai', tarikhFasa2: '08 Sept 2026', buku: 'Selesai', tarikhBuku: '11 Jun 2026' },
-                { id: 7, teacher: 'EN. HASBUN NAZLI BIN KOMAR', subject: 'RBT', observer: 'EN. SHAHRUN RAZI BIN TAWFEK AHMAD (GPK Koko)', fasa1: 'Selesai', tarikhFasa1: '12 Mei 2026', fasa2: 'Belum', tarikhFasa2: 'Okt 2026', buku: 'Dijadualkan', tarikhBuku: '24 Jul 2026' },
-                { id: 8, teacher: 'EN. MOHD HARITH BIN ABDUL RAHIM', subject: 'Pendidikan Jasmani', observer: 'EN. SHAHRUN RAZI BIN TAWFEK AHMAD (GPK Koko)', fasa1: 'Selesai', tarikhFasa1: '14 Mei 2026', fasa2: 'Belum', tarikhFasa2: 'Okt 2026', buku: 'Selesai', tarikhBuku: '15 Jun 2026' },
-                { id: 9, teacher: 'PN. SITI FATIMAH BINTI AHMAD', subject: 'Pendidikan Seni Visual', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '19 Mei 2026', fasa2: 'Dijadualkan', tarikhFasa2: '24 Sept 2026', buku: 'Selesai', tarikhBuku: '18 Jun 2026' },
-                { id: 10, teacher: 'PN. KAMALIAH BINTI SAABAN', subject: 'Bahasa Arab', observer: 'EN. MOHD HANIF BIN KADIS (GPK HEM)', fasa1: 'Selesai', tarikhFasa1: '21 Mei 2026', fasa2: 'Belum', tarikhFasa2: 'Okt 2026', buku: 'Selesai', tarikhBuku: '19 Jun 2026' },
-                { id: 11, teacher: 'EN. NAIM SIDDIQI BIN MUHD SUHIMI', subject: 'Matematik / Sains', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '16 Jun 2026', fasa2: 'Dijadualkan', tarikhFasa2: '29 Sept 2026', buku: 'Selesai', tarikhBuku: '02 Jul 2026' },
-                { id: 12, teacher: 'EN. GHOZAHAR BIN GHOZI', subject: 'Bahasa Melayu', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '18 Jun 2026', fasa2: 'Selesai', tarikhFasa2: '10 Sept 2026', buku: 'Selesai', tarikhBuku: '03 Jul 2026' },
-                { id: 13, teacher: 'CIK HJH. FARAH WAHIDA BINTI MOHD SOM', subject: 'Pra Sekolah', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '23 Jun 2026', fasa2: 'Dijadualkan', tarikhFasa2: '01 Okt 2026', buku: 'Selesai', tarikhBuku: '07 Jul 2026' },
-                { id: 14, teacher: 'PN. MAHYUN BINTI MA\'AROF', subject: 'Pemulihan Khas', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '25 Jun 2026', fasa2: 'Dijadualkan', tarikhFasa2: '06 Okt 2026', buku: 'Selesai', tarikhBuku: '09 Jul 2026' }
+                { id: 1, teacher: 'CIK NUR MAHIRA BINTI MOHAMAD ROBANI', subject: 'Bahasa Melayu', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '14 Mei 2026', fasa2: 'Dijadualkan', tarikhFasa2: '10 Sept 2026', buku: 'Selesai', tarikhBuku: '24 Jun 2026' },
+                { id: 2, teacher: 'CIK NUR MUJIEZAH BINTI MUHYIDIN', subject: 'Bahasa Inggeris', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '18 Mei 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Selesai', tarikhBuku: '25 Jun 2026' },
+                { id: 3, teacher: 'PN. NORAZILAH BINTI SAMUAN', subject: 'Matematik', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '20 Mei 2026', fasa2: 'Dijadualkan', tarikhFasa2: '14 Sept 2026', buku: 'Selesai', tarikhBuku: '26 Jun 2026' },
+                { id: 4, teacher: 'PN. NOR HAZLILA BINTI BASIRAN', subject: 'Sains', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '21 Mei 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Dijadualkan', tarikhBuku: '20 Julai 2026' },
+                { id: 5, teacher: 'PN. SALBIAH BINTI BUANG', subject: 'Pendidikan Islam', observer: 'EN. MOHD HANIF BIN KADIS (GPK HEM)', fasa1: 'Selesai', tarikhFasa1: '25 Mei 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Selesai', tarikhBuku: '29 Jun 2026' },
+                { id: 6, teacher: 'PN. PUSPAWATI BINTI PARNI', subject: 'Sejarah', observer: 'EN. ZAINAL BIN MOHTAR (GB)', fasa1: 'Selesai', tarikhFasa1: '27 Mei 2026', fasa2: 'Dijadualkan', tarikhFasa2: '17 Sept 2026', buku: 'Selesai', tarikhBuku: '30 Jun 2026' },
+                { id: 7, teacher: 'EN. HASBUN NAZLI BIN KOMAR', subject: 'RBT', observer: 'EN. SHAHRUN RAZI BIN TAWFEK AHMAD (GPK Koko)', fasa1: 'Dijadualkan', tarikhFasa1: '22 Julai 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Belum', tarikhBuku: '' },
+                { id: 8, teacher: 'EN. MOHD HARITH BIN ABDUL RAHIM', subject: 'Pendidikan Jasmani', observer: 'EN. SHAHRUN RAZI BIN TAWFEK AHMAD (GPK Koko)', fasa1: 'Selesai', tarikhFasa1: '02 Jun 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Selesai', tarikhBuku: '02 Julai 2026' },
+                { id: 9, teacher: 'PN. SITI FATIMAH BINTI AHMAD', subject: 'Pendidikan Seni Visual', observer: 'PN. HJH. ROZITA BINTI KAMARI (GPKP)', fasa1: 'Selesai', tarikhFasa1: '04 Jun 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Dijadualkan', tarikhBuku: '23 Julai 2026' },
+                { id: 10, teacher: 'PN. KAMALIAH BINTI SAABAN', subject: 'Bahasa Arab', observer: 'EN. MOHD HANIF BIN KADIS (GPK HEM)', fasa1: 'Dijadualkan', tarikhFasa1: '24 Julai 2026', fasa2: 'Belum', tarikhFasa2: '', buku: 'Belum', tarikhBuku: '' }
             ],
             takwim: [
-                { id: 1, title: 'Mesyuarat JK Kurikulum Bil. 1 / 2026', date: '12 Jan 2026', pic: 'Pn. Puspawati binti Parni', status: 'Selesai' },
-                { id: 2, title: 'Minggu Panitia Teras (BM, BI, Matematik, Sains)', date: '13 - 17 Apr 2026', pic: 'Semua Ketua Panitia', status: 'Selesai' },
-                { id: 3, title: 'Mesyuarat JK Kurikulum Bil. 2 / 2026', date: '18 Mei 2026', pic: 'Pn. Puspawati binti Parni', status: 'Selesai' },
-                { id: 4, title: 'Dialog Prestasi Pertengahan Tahun & Intervensi PLaN', date: '15 Jun 2026', pic: 'En. Ghozahar bin Ghozi', status: 'Selesai' },
-                { id: 5, title: 'Mesyuarat JK Kurikulum Bil. 3 / 2026', date: '15 Julai 2026', pic: 'Pn. Puspawati binti Parni', status: 'Akan Datang' },
-                { id: 6, title: 'Pelaporan PBD & Ujian Akhir Sesi Akademik (UASA)', date: '14 - 25 Okt 2026', pic: 'En. Naim Siddiqi bin Muhd Suhimi', status: 'Akan Datang' },
-                { id: 7, title: 'Mesyuarat JK Kurikulum Bil. 4 & Hari Anugerah Kecemerlangan', date: '04 - 19 Nov 2026', pic: 'Jawatankuasa Kurikulum SK Seri Chantek', status: 'Akan Datang' }
+                { id: 1, title: 'Mesyuarat Jawatankuasa Kurikulum Bil. 1 / 2026', date: '12 Jan 2026', pic: 'SU Kurikulum', status: 'Selesai' },
+                { id: 2, title: 'Pelancaran Program NILAM, HIP & PLaN Peringkat Sekolah', date: '16 Feb 2026', pic: 'Penyelaras PSS, HIP & PLaN', status: 'Selesai' },
+                { id: 3, title: 'Pencerapan PdPc Fasa 1 (SK@S Standard 4)', date: '04 Mei – 12 Jun 2026', pic: 'Barisan Pentadbir & KP', status: 'Selesai' },
+                { id: 4, title: 'Dialog Prestasi Kurikulum & Analisis PBD Pertengahan Tahun', date: '24 Jun 2026', pic: 'En. Ghozahar bin Ghozi', status: 'Selesai' },
+                { id: 5, title: 'Mesyuarat Jawatankuasa Kurikulum Bil. 3 / 2026', date: '15 Julai 2026', pic: 'Pn. Puspawati binti Parni', status: 'Akan Datang' },
+                { id: 6, title: 'Bulan Panitia Teras & Bengkel Teknik Menjawab UASA', date: '10 – 28 Ogos 2026', pic: 'Semua Ketua Panitia', status: 'Akan Datang' },
+                { id: 7, title: 'Ujian Akhir Sesi Akademik (UASA) & Pelaporan PBD Fasa 2', date: '14 – 25 Okt 2026', pic: 'En. Naim Siddiqi bin Muhd Suhimi', status: 'Akan Datang' }
             ],
             calendarYear: 2026,
             calendarMarks: {
-                '2026-01-12': { type: 'mesyuarat', note: 'Mesyuarat JK Kurikulum Bil. 1 / 2026' },
-                '2026-05-18': { type: 'mesyuarat', note: 'Mesyuarat JK Kurikulum Bil. 2 / 2026' },
-                '2026-07-15': { type: 'mesyuarat', note: 'Mesyuarat JK Kurikulum Bil. 3 / 2026' },
-                '2026-11-04': { type: 'mesyuarat', note: 'Mesyuarat JK Kurikulum Bil. 4 / 2026' },
-                '2026-04-13': { type: 'program', note: 'Minggu Panitia Teras' },
-                '2026-04-14': { type: 'program', note: 'Minggu Panitia Teras' },
-                '2026-04-15': { type: 'program', note: 'Minggu Panitia Teras' },
-                '2026-04-16': { type: 'program', note: 'Minggu Panitia Teras' },
-                '2026-04-17': { type: 'program', note: 'Minggu Panitia Teras' },
-                '2026-06-15': { type: 'program', note: 'Dialog Prestasi Pertengahan Tahun' },
-                '2026-10-14': { type: 'program', note: 'Pelaporan PBD & UASA' },
-                '2026-10-15': { type: 'program', note: 'Pelaporan PBD & UASA' },
-                '2026-10-16': { type: 'program', note: 'Pelaporan PBD & UASA' },
-                '2026-10-19': { type: 'program', note: 'Pelaporan PBD & UASA' },
-                '2026-10-20': { type: 'program', note: 'Pelaporan PBD & UASA' },
-                '2026-11-19': { type: 'program', note: 'Hari Anugerah Kecemerlangan SKSC' },
                 '2026-01-01': { type: 'cuti_umum', note: 'Tahun Baharu 2026' },
-                '2026-02-01': { type: 'cuti_umum', note: 'Thaipusam' },
                 '2026-02-17': { type: 'cuti_umum', note: 'Tahun Baharu Cina' },
                 '2026-02-18': { type: 'cuti_umum', note: 'Tahun Baharu Cina (Hari Kedua)' },
+                '2026-03-21': { type: 'cuti_umum', note: 'Hari Raya Aidilfitri' },
+                '2026-03-22': { type: 'cuti_umum', note: 'Hari Raya Aidilfitri (Hari Kedua)' },
                 '2026-03-23': { type: 'cuti_umum', note: 'Hari Keputeraan Sultan Johor' },
+                '2026-03-24': { type: 'cuti_sekolah', note: 'Cuti Penggal 1 Kumpulan B' },
+                '2026-03-25': { type: 'cuti_sekolah', note: 'Cuti Penggal 1 Kumpulan B' },
+                '2026-03-26': { type: 'cuti_sekolah', note: 'Cuti Penggal 1 Kumpulan B' },
+                '2026-03-27': { type: 'cuti_sekolah', note: 'Cuti Penggal 1 Kumpulan B' },
                 '2026-05-01': { type: 'cuti_umum', note: 'Hari Pekerja' },
+                '2026-05-25': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun Kumpulan B' },
+                '2026-05-26': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun Kumpulan B' },
                 '2026-05-27': { type: 'cuti_umum', note: 'Hari Raya Aidiladha' },
+                '2026-05-28': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun Kumpulan B' },
+                '2026-05-29': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun Kumpulan B' },
+                '2026-06-01': { type: 'cuti_umum', note: 'Hari Keputeraan YDP Agong' },
+                '2026-06-24': { type: 'program', note: 'Dialog Prestasi Kurikulum' },
                 '2026-08-31': { type: 'cuti_umum', note: 'Hari Kebangsaan' },
+                '2026-09-01': { type: 'cuti_sekolah', note: 'Cuti Penggal 2 Kumpulan B' },
+                '2026-09-02': { type: 'cuti_sekolah', note: 'Cuti Penggal 2 Kumpulan B' },
+                '2026-09-03': { type: 'cuti_sekolah', note: 'Cuti Penggal 2 Kumpulan B' },
+                '2026-09-04': { type: 'cuti_sekolah', note: 'Cuti Penggal 2 Kumpulan B' },
                 '2026-09-16': { type: 'cuti_umum', note: 'Hari Malaysia' },
+                '2026-10-14': { type: 'program', note: 'Bermula UASA & Pelaporan PBD Fasa 2' },
+                '2026-10-15': { type: 'program', note: 'UASA & Pelaporan PBD Fasa 2' },
+                '2026-10-16': { type: 'program', note: 'UASA & Pelaporan PBD Fasa 2' },
                 '2026-12-25': { type: 'cuti_umum', note: 'Hari Krismas' },
-                '2026-03-14': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-15': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-16': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-17': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-18': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-19': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-20': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-21': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-03-22': { type: 'cuti_sekolah', note: 'Cuti Penggal 1' },
-                '2026-05-23': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-24': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-25': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-26': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-28': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-29': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-30': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-05-31': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-01': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-02': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-03': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-04': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-05': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-06': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-06-07': { type: 'cuti_sekolah', note: 'Cuti Pertengahan Tahun' },
-                '2026-08-29': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-08-30': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-09-01': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-09-02': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-09-03': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-09-04': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-09-05': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2026-09-06': { type: 'cuti_sekolah', note: 'Cuti Penggal 2' },
-                '2027-01-01': { type: 'cuti_sekolah', note: 'Cuti Akhir Sesi 2026' },
-                '2027-01-02': { type: 'cuti_sekolah', note: 'Cuti Akhir Sesi 2026' },
-                '2027-01-03': { type: 'cuti_sekolah', note: 'Cuti Akhir Sesi 2026' },
-                '2027-01-04': { type: 'program', note: 'Hari Pertama Persekolahan Sesi 2027' },
-                '2027-01-13': { type: 'mesyuarat', note: 'Mesyuarat JK Kurikulum Bil. 1 / 2027' },
-                '2027-02-08': { type: 'program', note: 'Pelancaran Program Akademik 2027' },
+                '2027-01-01': { type: 'cuti_umum', note: 'Tahun Baharu 2027' },
                 '2027-03-23': { type: 'cuti_umum', note: 'Hari Keputeraan Sultan Johor' },
                 '2027-05-01': { type: 'cuti_umum', note: 'Hari Pekerja' },
                 '2027-08-31': { type: 'cuti_umum', note: 'Hari Kebangsaan' },
                 '2027-09-16': { type: 'cuti_umum', note: 'Hari Malaysia' },
                 '2027-12-25': { type: 'cuti_umum', note: 'Hari Krismas' }
-            }
+            },
+            exams: [
+                { id: 1, name: 'Pentaksiran Bilik Darjah (PBD) Fasa 1', target: 'Tahun 1 – Tahun 6', date: '18 – 22 Mei 2026', scheduleStatus: 'Selesai', pbdStatus: 'Selesai' },
+                { id: 2, name: 'Ujian Pertengahan Sesi Akademik (UPSA)', target: 'Tahun 4, 5 & 6', date: '08 – 12 Jun 2026', scheduleStatus: 'Selesai', pbdStatus: 'Selesai' },
+                { id: 3, name: 'Ujian Akhir Sesi Akademik (UASA)', target: 'Tahun 4, 5 & 6', date: '14 – 18 Okt 2026', scheduleStatus: 'Dalam Tindakan', pbdStatus: 'Belum' },
+                { id: 4, name: 'Pelaporan Akhir PBD & Pengesahan TP', target: 'Tahun 1 – Tahun 6', date: '19 – 25 Okt 2026', scheduleStatus: 'Dalam Tindakan', pbdStatus: 'Belum' }
+            ],
+            failInduk: [
+                { id: 1, ref: 'JBA0010.600-1/1', title: 'Fail Induk Jawatankuasa Kurikulum Sekolah', items: 'Carta Organisasi, Surat Lantikan JK, Takwim Tahunan & Perancangan Strategik', updated: '10 Julai 2026', status: 'Lengkap' },
+                { id: 2, ref: 'JBA0010.600-2/1', title: 'Fail Panggilan Mesyuarat, Minit & Maklum Balas', items: 'Notis Mesyuarat Bil. 1–4, Kehadiran, Minit Mesyuarat & Borang Maklum Balas', updated: '12 Julai 2026', status: 'Lengkap' },
+                { id: 3, ref: 'JBA0010.600-3/1', title: 'Fail Surat Pekeliling Ikhtisas (SPI) & Dasar Kurikulum', items: 'KSSR Semakan, DSKP, Peruntukan Masa Minimum & Dasar PBD KPM', updated: '02 Jun 2026', status: 'Lengkap' },
+                { id: 4, ref: 'JBA0010.600-4/1', title: 'Fail Pencerapan PdPc (SK@S Standard 4) & Semakan Buku', items: 'Jadual Pencerapan Fasa 1 & 2, Instrumen SK@S & Laporan Semakan Hasil Kerja Murid', updated: '08 Julai 2026', status: 'Dalam Semakan' },
+                { id: 5, ref: 'JBA0010.600-5/1', title: 'Fail Peperiksaan Dalaman, UASA & Analisis PBD', items: 'Jadual Induk Peperiksaan, Rekod Pelaporan PBD, Headcount & Dialog Prestasi', updated: '25 Jun 2026', status: 'Lengkap' },
+                { id: 6, ref: 'JBA0010.600-6/1', title: 'Fail Laporan Program Kecemerlangan & Intervensi', items: 'Kertas Kerja & Laporan PLaN, Pemulihan Khas, HIP, RTO j-QAF & Minggu Panitia', updated: '05 Julai 2026', status: 'Dalam Semakan' }
+            ],
+            spiList: [
+                { id: 1, code: 'SPI KPM Bil. 8/2016', title: 'Pelaksanaan Kurikulum Standard Sekolah Rendah (Semakan 2017) Secara Berperingkat' },
+                { id: 2, code: 'SPI KPM Bil. 3/1999', title: 'Penyediaan Rekod Pengajaran dan Pembelajaran (e-RPH / RPT)' },
+                { id: 3, code: 'SPI KPM Bil. 4/1986', title: 'Panitia Mata Pelajaran — Peranan Ketua Panitia & Pengurusan Fail Panitia' },
+                { id: 4, code: 'Surat Siaran KPM Bil. 14/2018', title: 'Pemansuhan Peperiksaan Tahap 1 & Pemerkasaan Pentaksiran Bilik Darjah (PBD)' },
+                { id: 5, code: 'SPI KPM Bil. 5/2023', title: 'Garis Panduan Pengurusan Ujian Akhir Sesi Akademik (UASA) & Pelaporan PBD' }
+            ],
+            reportLogs: [
+                { id: 1, title: 'Laporan Dialog Prestasi Pertengahan Tahun & Analisis TP1–TP2', pic: 'En. Ghozahar bin Ghozi', status: 'Disahkan Pentadbir' },
+                { id: 2, title: 'Laporan Pelaksanaan Minggu Panitia Teras (BM, BI, Mate, Sains)', pic: 'Semua Ketua Panitia', status: 'Disahkan Pentadbir' },
+                { id: 3, title: 'Rumusan Pencerapan PdPc Fasa 1 (SK@S Standard 4)', pic: 'Cik Hjh. Farah Wahida binti Mohd Som', status: 'Dalam Semakan' },
+                { id: 4, title: 'Data Pencapaian Literasi & Numerasi Program PLaN Tahun 2 & 3', pic: 'Pn. Norizan binti Mohd Yusof', status: 'Disahkan Pentadbir' }
+            ],
+            intervensi: [
+                { id: 1, title: 'Program Literasi dan Numerasi (PLaN) Tahap 1', category: 'Intervensi Pemulihan', pic: 'Pn. Norizan binti Mohd Yusof', target: 'Murid Tahun 2 & 3 (TP1–TP2)', impact: 'Bimbingan berfokus BM, BI & Matematik; 78% murid menunjukkan peningkatan.', status: 'Sedang Berjalan' },
+                { id: 2, title: 'Kelas Intervensi Pemulihan Khas (3M)', category: 'Intervensi Pemulihan', pic: 'Pn. Mahyun binti Ma\'arof', target: '14 Murid Belum Menguasai 3M', impact: '9 daripada 14 murid telah melepasi saringan pelepasan Fasa 1.', status: 'Sedang Berjalan' },
+                { id: 3, title: 'RTO (j-QAF) & Kem Cemerlang Jawi / Bestari Solat', category: 'Intervensi Pemulihan', pic: 'Pn. Siti Fatimah & Pn. Salbiah', target: 'Murid Islam Tahun 1 – 6', impact: 'Pengukuhan bacaan Al-Quran, Jawi & amali solat berkala.', status: 'Sedang Berjalan' },
+                { id: 4, title: 'Highly Immersive Programme (HIP) — English Zone', category: 'Kecemerlangan Akademik', pic: 'Cik Nur Mujiezah binti Muhyidin', target: 'Semua Murid SK Seri Chantek', impact: 'Perhimpunan BI mingguan, sudut bacaan & pertandingan bercerita.', status: 'Sedang Berjalan' },
+                { id: 5, title: 'Dialog Prestasi Kurikulum & Bedah Siasat Data PBD', category: 'Dialog Prestasi', pic: 'En. Ghozahar bin Ghozi', target: 'Semua Ketua Panitia & Guru Kelas', impact: 'Penetapan intervensi khusus bagi subjek teras menjelang UASA.', status: 'Selesai' },
+                { id: 6, title: 'Bengkel Teknik Menjawab Soalan UASA Tahap 2', category: 'Kecemerlangan Akademik', pic: 'Ketua Panitia BM, BI, Mate & Sains', target: 'Murid Tahun 4, 5 & 6', impact: 'Dijadualkan pada bulan September sebelum UASA.', status: 'Perancangan' }
+            ],
+            pbdStats: [
+                { id: 1, subject: 'Bahasa Melayu', total: 210, pass: 196, intervene: 14, note: '93.3% menguasai TP3–TP6; bimbingan PLaN & Pemulihan untuk 14 murid.' },
+                { id: 2, subject: 'Bahasa Inggeris', total: 210, pass: 185, intervene: 25, note: '88.1% menguasai TP3–TP6; pemerkasaan kosa kata & program HIP.' },
+                { id: 3, subject: 'Matematik', total: 210, pass: 189, intervene: 21, note: '90.0% menguasai TP3–TP6; klinik asas operasi & sifir.' },
+                { id: 4, subject: 'Sains', total: 210, pass: 198, intervene: 12, note: '94.3% menguasai TP3–TP6; pengukuhan Kemahiran Proses Sains (KPS).' }
+            ],
+            guruKelas: [
+                { id: 1, className: '1 Cerdik', main: 'PN. KAMALIAH BINTI SAABAN', assist: 'PN. MAHYUN BINTI MA\'AROF' },
+                { id: 2, className: '1 Bijak', main: 'PN. SITI NADIRA BINTI ABU SAMAH', assist: 'PN. MAHYUN BINTI MA\'AROF' },
+                { id: 3, className: '2 Cerdik', main: 'EN. MOHD HARITH BIN ABDUL RAHIM', assist: 'EN. GHOZAHAR BIN GHOZI' },
+                { id: 4, className: '2 Bijak', main: 'EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN', assist: 'PN. NOR HAZLILA BINTI BASIRAN' },
+                { id: 5, className: '3 Cerdik', main: 'PN. SITI FATIMAH BINTI AHMAD', assist: 'EN. MOHAMAD JAMSARI BIN PARMO' },
+                { id: 6, className: '4 Cerdik', main: 'CIK NUR MAHIRA BINTI MOHAMAD ROBANI', assist: 'PN. NOR HAZLILA BINTI BASIRAN' },
+                { id: 7, className: '4 Bijak', main: 'EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN', assist: 'EN. GHOZAHAR BIN GHOZI' },
+                { id: 8, className: '5 Cerdik', main: 'PN. NORAZILAH BINTI SAMUAN', assist: 'EN. HASBUN NAZLI BIN KOMAR' },
+                { id: 9, className: '5 Bijak', main: 'PN. PUSPAWATI BINTI PARNI', assist: 'EN. NAIM SIDDIQI BIN MUHD SUHIMI' },
+                { id: 10, className: '6 Cerdik', main: 'CIK NUR MUJIEZAH BINTI MUHYIDIN', assist: 'PN. SALBIAH BINTI BUANG' }
+            ],
+            quickLinks: [
+                { id: 1, title: 'Portal DELIMa KPM (e-RPH & Sumber Digital)', url: 'https://d2.delima.edu.my' },
+                { id: 2, title: 'Sistem Pengurusan Pentaksiran Bersepadu (SPPB / PBD)', url: 'https://idme.moe.gov.my' },
+                { id: 3, title: 'Sistem SPLKPM (Latihan Dalam Perkhidmatan)', url: 'https://splkpm.moe.gov.my' },
+                { id: 4, title: 'Google Drive Induk Kurikulum SK Seri Chantek', url: 'https://drive.google.com' }
+            ],
+            absentIds: []
         };
 
         function loadData() {
@@ -1359,8 +1955,11 @@ Dimohon kerjasama semua guru untuk melengkapkan penghantaran e-RPH selewat-lewat
                 dashboard: 'Papan Pemuka Kurikulum',
                 mesyuarat: 'Pengurusan Mesyuarat & Minit',
                 panitia: 'Direktori Ketua Panitia & JK Kurikulum',
-                pencerapan: 'Pemantauan Pencerapan PdPc & Buku Latihan',
-                takwim: 'Takwim Unit Kurikulum & Templat Dokumen'
+                pencerapan: 'Pemantauan PdPc, Peperiksaan & PBD',
+                takwim: 'Takwim Unit Kurikulum & Templat Dokumen',
+                fail: 'Pengurusan Fail Induk, SPI & Dokumentasi',
+                intervensi: 'Program Kecemerlangan Akademik & Intervensi',
+                data: 'Analisis Data PBD, Guru Kelas & Pautan Pantas'
             };
             document.getElementById('page-title').textContent = titles[tabId] || 'e-Kurikulum SK Seri Chantek';
 
@@ -1835,12 +2434,253 @@ SK Seri Chantek, Batu Pahat.`;
         }
 
         // ==========================================
+        // KEHADIRAN MESYUARAT & PENJANA MINIT WORD
+        // ==========================================
+        function getAllCommitteeMembers() {
+            const sp = appData.schoolProfile;
+            const admins = [
+                { key: 'gb', name: sp.gb, role: 'Guru Besar (Pengerusi)' },
+                { key: 'gpk1', name: sp.gpk1, role: 'GPK Pentadbiran' },
+                { key: 'gpkhem', name: sp.gpkhem, role: 'GPK Hal Ehwal Murid' },
+                { key: 'gpkkoko', name: sp.gpkkoko, role: 'GPK Kokurikulum' }
+            ];
+            const kps = appData.panitia.map(p => ({
+                key: `p_${p.id}`,
+                name: p.head,
+                role: p.subject
+            }));
+            return [...admins, ...kps];
+        }
+
+        function renderMeetingAttendance() {
+            const container = document.getElementById('meeting-attendance-list');
+            if (!container) return;
+            const members = getAllCommitteeMembers();
+            const absentSet = new Set(appData.absentIds || []);
+            const presentCount = members.filter(m => !absentSet.has(m.key)).length;
+            document.getElementById('attendance-counter').textContent = `${presentCount}/${members.length} Hadir`;
+
+            container.innerHTML = members.map(m => {
+                const isPresent = !absentSet.has(m.key);
+                return `
+                <label class="py-2 flex items-start justify-between gap-2 cursor-pointer hover:bg-white px-1.5 rounded">
+                    <div class="flex items-start gap-2">
+                        <input type="checkbox" ${isPresent ? 'checked' : ''} onchange="toggleAttendance('${m.key}')"
+                            class="mt-0.5 w-3.5 h-3.5 rounded border-slate-300 text-royal-700 focus:ring-royal-600">
+                        <div>
+                            <p class="font-semibold ${isPresent ? 'text-slate-800' : 'text-slate-400 line-through'} leading-tight">${m.name}</p>
+                            <p class="text-[10px] text-slate-500">${m.role}</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isPresent ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}">
+                        ${isPresent ? 'Hadir' : 'Tidak Hadir'}
+                    </span>
+                </label>`;
+            }).join('');
+        }
+
+        function toggleAttendance(key) {
+            const list = appData.absentIds || [];
+            if (list.includes(key)) {
+                appData.absentIds = list.filter(k => k !== key);
+            } else {
+                appData.absentIds = [...list, key];
+            }
+            saveData();
+            renderMeetingAttendance();
+        }
+
+        function downloadMinitWord() {
+            const sp = appData.schoolProfile;
+            const bil = document.getElementById('notice-bil').value;
+            const date = document.getElementById('notice-date').value;
+            const time = document.getElementById('notice-time').value;
+            const venue = document.getElementById('notice-venue').value;
+            const chair = document.getElementById('notice-chair').value;
+            const sec = document.getElementById('notice-sec').value;
+            const ucapan = document.getElementById('minit-ucapan').value;
+            const sah = document.getElementById('minit-sah').value;
+            const keputusan = document.getElementById('minit-keputusan').value.replace(/\n/g, '<br>');
+            const tutup = document.getElementById('minit-tutup').value;
+
+            const members = getAllCommitteeMembers();
+            const absentSet = new Set(appData.absentIds || []);
+            const presentList = members.filter(m => !absentSet.has(m.key));
+            const absentList = members.filter(m => absentSet.has(m.key));
+
+            const hadirRows = presentList.map((m, idx) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${idx + 1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${m.name}</td><td style="border:1px solid #cbd5e1;padding:4px;">${m.role}</td></tr>`).join('');
+            const tidakHadirHtml = absentList.length > 0
+                ? `<p><strong>TIDAK HADIR (BERSEBAB):</strong></p><ol>${absentList.map(m => `<li>${m.name} (${m.role})</li>`).join('')}</ol>`
+                : '';
+
+            const feedbackRows = appData.panitia.filter(p => p.category === 'Ketua Panitia').map((p, idx) => `
+                <tr>
+                    <td style="border:1px solid #cbd5e1;padding:5px;text-align:center;">${idx + 1}</td>
+                    <td style="border:1px solid #cbd5e1;padding:5px;">${p.subject}</td>
+                    <td style="border:1px solid #cbd5e1;padding:5px;">${p.head}</td>
+                    <td style="border:1px solid #cbd5e1;padding:5px;">Tindakan susulan perancangan panitia & PBD.</td>
+                    <td style="border:1px solid #cbd5e1;padding:5px;"></td>
+                </tr>`).join('');
+
+            const docHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Minit Mesyuarat Kurikulum ${bil}</title></head>
+                <body style="font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.4;">
+                    <h2 style="text-align:center;margin-bottom:2px;">${sp.name} (${sp.code})</h2>
+                    <p style="text-align:center;font-size:9pt;margin-top:0;">${sp.address} | Tel: ${sp.phone}</p>
+                    <hr>
+                    <h3 style="text-align:center;text-transform:uppercase;">MINIT MESYUARAT JAWATANKUASA KURIKULUM ${bil}</h3>
+                    <table style="width:100%;margin-bottom:12px;font-size:10pt;">
+                        <tr><td style="width:120px;"><strong>Tarikh</strong></td><td>: ${date}</td></tr>
+                        <tr><td><strong>Masa</strong></td><td>: ${time}</td></tr>
+                        <tr><td><strong>Tempat</strong></td><td>: ${venue}</td></tr>
+                        <tr><td><strong>Pengerusi</strong></td><td>: ${chair}</td></tr>
+                    </table>
+                    <p><strong>KEHADIRAN AHLI JAWATANKUASA (${presentList.length}/${members.length} ORANG):</strong></p>
+                    <table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:10px;">
+                        <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #cbd5e1;padding:4px;">Bil</th><th style="border:1px solid #cbd5e1;padding:4px;">Nama Pegawai</th><th style="border:1px solid #cbd5e1;padding:4px;">Jawatan</th></tr></thead>
+                        <tbody>${hadirRows}</tbody>
+                    </table>
+                    ${tidakHadirHtml}
+                    <p><strong>1. PERUTUSAN PENGERUSI</strong><br>${ucapan}</p>
+                    <p><strong>2. PENGESAHAN MINIT MESYUARAT LALU</strong><br>${sah}</p>
+                    <p><strong>3. PERKARA BERBANGKIT & KETETAPAN MESYUARAT</strong><br>${keputusan}</p>
+                    <p><strong>4. HAL-HAL LAIN & PENANGGUHAN</strong><br>${tutup}</p>
+                    <br>
+                    <table style="width:100%;font-size:10pt;">
+                        <tr>
+                            <td style="width:50%;">Disediakan oleh:<br><br><br><strong>(${sec.toUpperCase()})</strong><br>Setiausaha Unit Kurikulum<br>${sp.name}</td>
+                            <td style="width:50%;">Disahkan oleh:<br><br><br><strong>(${sp.gb})</strong><br>Guru Besar<br>${sp.name}</td>
+                        </tr>
+                    </table>
+                    <br clear="all" style="page-break-before:always" />
+                    <h3 style="text-align:center;">BORANG MAKLUM BALAS MINIT MESYUARAT JK KURIKULUM ${bil}</h3>
+                    <table style="width:100%;border-collapse:collapse;font-size:9.5pt;">
+                        <thead>
+                            <tr style="background:#1e3a8a;color:#ffffff;">
+                                <th style="border:1px solid #cbd5e1;padding:5px;">Bil</th>
+                                <th style="border:1px solid #cbd5e1;padding:5px;">Panitia</th>
+                                <th style="border:1px solid #cbd5e1;padding:5px;">Ketua Panitia</th>
+                                <th style="border:1px solid #cbd5e1;padding:5px;">Perkara / Keputusan</th>
+                                <th style="border:1px solid #cbd5e1;padding:5px;">Maklum Balas / Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody>${feedbackRows}</tbody>
+                    </table>
+                </body></html>`;
+
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Minit_dan_Maklum_Balas_Kurikulum_${bil.replace(/[^a-zA-Z0-9]/g, '_')}_SKSC.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Draf Minit Mesyuarat & Borang Maklum Balas (.DOC) dimuat turun.');
+        }
+
+        // ==========================================
         // RENDER & LOGIK MODUL 3: DIREKTORI PANITIA
         // ==========================================
         function getStatusBadge(status) {
             if (status === 'Lengkap') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
             if (status === 'Dalam Semakan') return 'bg-amber-50 text-amber-700 border-amber-200';
             return 'bg-red-50 text-red-600 border-red-200';
+        }
+
+        function renderPanitia() {
+            const query = (document.getElementById('panitia-search')?.value || '').toLowerCase();
+            const catFilter = document.getElementById('panitia-filter')?.value || 'ALL';
+            const tbody = document.getElementById('panitia-table-body');
+
+            const filtered = appData.panitia.filter(p => {
+                const matchText = p.subject.toLowerCase().includes(query) ||
+                                  p.head.toLowerCase().includes(query) ||
+                                  (p.desc && p.desc.toLowerCase().includes(query));
+                const matchCat = catFilter === 'ALL' || p.category === catFilter;
+                return matchText && matchCat;
+            });
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${p.subject}</div>
+                        ${p.desc ? `<div class="text-[11px] text-slate-500 mt-0.5 max-w-md">${p.desc}</div>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4 font-semibold text-slate-800">${p.head}</td>
+                    <td class="py-3.5 px-4">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-medium ${p.category === 'Ketua Panitia' ? 'bg-royal-50 text-royal-700 border border-royal-100' : 'bg-amber-50 text-amber-800 border border-amber-100'}">
+                            ${p.category}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="cyclePanitiaField(${p.id}, 'oppm')" title="${isAdmin ? 'Klik untuk tukar status' : 'Status Fail/OPPM'}"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isAdmin ? 'cursor-pointer transition-transform active:scale-95' : 'cursor-default'} ${getStatusBadge(p.oppm)}">
+                            ${p.oppm}
+                        </button>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="cyclePanitiaField(${p.id}, 'pcg')" title="${isAdmin ? 'Klik untuk tukar status' : 'Status PCG'}"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isAdmin ? 'cursor-pointer transition-transform active:scale-95' : 'cursor-default'} ${getStatusBadge(p.pcg)}">
+                            ${p.pcg}
+                        </button>
+                    </td>
+                    <td class="py-3.5 px-4 text-center no-print">
+                        <button onclick="downloadSuratLantikan(${p.id})" class="px-2.5 py-1 rounded-lg bg-royal-50 hover:bg-royal-100 text-royal-800 border border-royal-200 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors" title="Muat Turun Surat Lantikan Rasmi">
+                            <i data-lucide="file-badge" class="w-3.5 h-3.5 text-royal-700"></i>
+                            <span>Surat</span>
+                        </button>
+                    </td>
+                    ${isAdmin ? `
+                    <td class="py-3.5 px-4 text-right no-print">
+                        <button onclick="editPanitia(${p.id})" class="p-1.5 text-slate-400 hover:text-royal-700 rounded-lg" title="Edit Maklumat">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="deletePanitia(${p.id})" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg" title="Padam">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>` : ''}
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function downloadSuratLantikan(id) {
+            const item = appData.panitia.find(p => p.id === id);
+            if (!item) return;
+            const sp = appData.schoolProfile;
+            const today = new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+            const docHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Surat Lantikan ${item.subject}</title></head>
+                <body style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.5;">
+                    <h2 style="text-align:center;margin-bottom:2px;">${sp.name} (${sp.code})</h2>
+                    <p style="text-align:center;font-size:9.5pt;margin-top:0;">${sp.address}<br>Tel: ${sp.phone} | E-mel: ${sp.email}</p>
+                    <hr>
+                    <p style="text-align:right;font-size:10pt;">Ruj. Kami: JBA0010.600-1/1 (${item.id})<br>Tarikh: ${today}</p>
+                    <p><strong>${item.head}</strong><br>${sp.name},<br>83500 Batu Pahat, Johor.</p>
+                    <p>Tuan/Puan,</p>
+                    <p><strong>PELANTIKAN SEBAGAI ${item.subject.toUpperCase()} BAGI SESI PERSEKOLAHAN 2026</strong></p>
+                    <p>Dengan segala hormatnya perkara di atas adalah dirujuk.</p>
+                    <p>2. Sukacita dimaklumkan bahawa pihak pentadbiran sekolah melantik tuan/puan sebagai <strong>${item.subject}</strong> berkuat kuasa mulai <strong>01 Januari 2026 hingga 31 Disember 2026</strong>.</p>
+                    <p>3. Bidang tugas utama tuan/puan adalah seperti berikut:<br><em>"${item.desc || 'Menyelaras perancangan, pelaksanaan dan pemantauan program di bawah Unit Kurikulum sekolah.'}"</em></p>
+                    <p>4. Pihak sekolah amat menghargai komitmen serta dedikasi tuan/puan dalam memacu kecemerlangan akademik murid-murid ${sp.name}.</p>
+                    <p>Sekian, terima kasih.</p>
+                    <p><strong>"MALAYSIA MADANI"<br>"BERKHIDMAT UNTUK NEGARA"</strong></p>
+                    <p>Saya yang menjalankan amanah,</p>
+                    <br><br>
+                    <p><strong>(${sp.gb})</strong><br>Guru Besar,<br>${sp.name},<br>Batu Pahat, Johor.</p>
+                    <p style="font-size:9pt;color:#475569;">s.k.: 1. GPK Pentadbiran (${sp.gpk1}) &nbsp;&nbsp; 2. Fail Induk Kurikulum (${sp.su})</p>
+                </body></html>`;
+
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Surat_Lantikan_${item.subject.replace(/[^a-zA-Z0-9]/g, '_')}_SKSC.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Surat Lantikan ${item.subject} dimuat turun.`);
         }
 
         function renderPanitia() {
@@ -2135,6 +2975,407 @@ SK Seri Chantek, Batu Pahat.`;
         }
 
         // ==========================================
+        // JADUAL PEPERIKSAAN (UASA) & PBD
+        // ==========================================
+        function renderExams() {
+            const tbody = document.getElementById('exam-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = appData.exams.map(ex => `
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-3 px-4 font-bold text-slate-900">${ex.name}</td>
+                    <td class="py-3 px-4 text-slate-600">${ex.target}</td>
+                    <td class="py-3 px-4 font-medium text-slate-700">${ex.date}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="cycleExamField(${ex.id}, 'scheduleStatus')"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isAdmin ? 'cursor-pointer' : 'cursor-default'} ${getObsBadgeClass(ex.scheduleStatus)}">
+                            ${ex.scheduleStatus}
+                        </button>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="cycleExamField(${ex.id}, 'pbdStatus')"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isAdmin ? 'cursor-pointer' : 'cursor-default'} ${getObsBadgeClass(ex.pbdStatus)}">
+                            ${ex.pbdStatus}
+                        </button>
+                    </td>
+                    ${isAdmin ? `
+                    <td class="py-3 px-4 text-right no-print">
+                        <button onclick="editExam(${ex.id})" class="p-1.5 text-slate-400 hover:text-royal-700 rounded-lg" title="Edit">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="deleteExam(${ex.id})" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg" title="Padam">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>` : ''}
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function cycleExamField(id, field) {
+            if (!requireAdmin()) return;
+            const states = ['Belum', 'Dalam Tindakan', 'Selesai'];
+            const item = appData.exams.find(e => e.id === id);
+            if (item) {
+                item[field] = states[(states.indexOf(item[field]) + 1) % states.length];
+                saveData();
+                renderExams();
+            }
+        }
+
+        function openExamModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('modal-exam-title').textContent = 'Tambah Jadual Peperiksaan / PBD';
+            document.getElementById('ex-id').value = '';
+            document.getElementById('ex-name').value = '';
+            document.getElementById('ex-target').value = '';
+            document.getElementById('ex-date').value = '';
+            document.getElementById('ex-schedule-status').value = 'Dalam Tindakan';
+            document.getElementById('ex-pbd-status').value = 'Belum';
+            openModal('modal-exam');
+        }
+
+        function editExam(id) {
+            if (!requireAdmin()) return;
+            const item = appData.exams.find(e => e.id === id);
+            if (!item) return;
+            document.getElementById('modal-exam-title').textContent = 'Edit Jadual Peperiksaan / PBD';
+            document.getElementById('ex-id').value = item.id;
+            document.getElementById('ex-name').value = item.name;
+            document.getElementById('ex-target').value = item.target;
+            document.getElementById('ex-date').value = item.date;
+            document.getElementById('ex-schedule-status').value = item.scheduleStatus;
+            document.getElementById('ex-pbd-status').value = item.pbdStatus;
+            openModal('modal-exam');
+        }
+
+        function saveExam(e) {
+            e.preventDefault();
+            const id = document.getElementById('ex-id').value;
+            const payload = {
+                name: document.getElementById('ex-name').value,
+                target: document.getElementById('ex-target').value,
+                date: document.getElementById('ex-date').value,
+                scheduleStatus: document.getElementById('ex-schedule-status').value,
+                pbdStatus: document.getElementById('ex-pbd-status').value
+            };
+            if (id) {
+                const idx = appData.exams.findIndex(x => x.id == id);
+                if (idx !== -1) appData.exams[idx] = { ...appData.exams[idx], ...payload };
+                showToast('Rekod peperiksaan & PBD dikemaskini.');
+            } else {
+                appData.exams.push({ id: Date.now(), ...payload });
+                showToast('Jadual pentaksiran baharu ditambah.');
+            }
+            saveData();
+            renderExams();
+            closeModal('modal-exam');
+        }
+
+        function deleteExam(id) {
+            if (!requireAdmin()) return;
+            appData.exams = appData.exams.filter(e => e.id !== id);
+            saveData();
+            renderExams();
+        }
+
+        // ==========================================
+        // MODUL 6: FAIL INDUK, SPI & LAPORAN
+        // ==========================================
+        function renderFailDokumentasi() {
+            const tbody = document.getElementById('fail-table-body');
+            if (tbody) {
+                tbody.innerHTML = appData.failInduk.map(f => `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 font-mono font-bold text-royal-800 whitespace-nowrap">${f.ref}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-slate-900">${f.title}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${f.items}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${f.updated}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <button onclick="cycleFailStatus(${f.id})"
+                                class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isAdmin ? 'cursor-pointer' : 'cursor-default'} ${getStatusBadge(f.status)}">
+                                ${f.status}
+                            </button>
+                        </td>
+                        ${isAdmin ? `
+                        <td class="py-3.5 px-4 text-right no-print">
+                            <button onclick="editFail(${f.id})" class="p-1.5 text-slate-400 hover:text-royal-700 rounded-lg" title="Edit">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteFail(${f.id})" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg" title="Padam">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>` : ''}
+                    </tr>
+                `).join('');
+            }
+
+            const spiEl = document.getElementById('spi-list');
+            if (spiEl) {
+                spiEl.innerHTML = appData.spiList.map(s => `
+                    <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-start justify-between gap-2">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-100 text-[10px] font-bold">${s.code}</span>
+                            <p class="text-xs font-medium text-slate-800 mt-1">${s.title}</p>
+                        </div>
+                        ${isAdmin ? `
+                        <button onclick="deleteSpi(${s.id})" class="p-1 text-slate-400 hover:text-red-600 no-print" title="Padam">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            const repEl = document.getElementById('report-log-list');
+            if (repEl) {
+                repEl.innerHTML = appData.reportLogs.map(r => `
+                    <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">${r.title}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Penyedia: ${r.pic}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${r.status === 'Disahkan Pentadbir' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
+                                ${r.status}
+                            </span>
+                            ${isAdmin ? `
+                            <button onclick="deleteReportLog(${r.id})" class="p-1 text-slate-400 hover:text-red-600 no-print" title="Padam">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function cycleFailStatus(id) {
+            if (!requireAdmin()) return;
+            const states = ['Perlu Kemaskini', 'Dalam Semakan', 'Lengkap'];
+            const item = appData.failInduk.find(f => f.id === id);
+            if (item) {
+                item.status = states[(states.indexOf(item.status) + 1) % states.length];
+                saveData();
+                renderFailDokumentasi();
+            }
+        }
+
+        function openFailModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('modal-fail-title').textContent = 'Tambah Fail Induk Kurikulum';
+            document.getElementById('f-id').value = '';
+            document.getElementById('f-ref').value = '';
+            document.getElementById('f-updated').value = '';
+            document.getElementById('f-title').value = '';
+            document.getElementById('f-items').value = '';
+            document.getElementById('f-status').value = 'Lengkap';
+            openModal('modal-fail');
+        }
+
+        function editFail(id) {
+            if (!requireAdmin()) return;
+            const item = appData.failInduk.find(f => f.id === id);
+            if (!item) return;
+            document.getElementById('modal-fail-title').textContent = 'Edit Fail Induk Kurikulum';
+            document.getElementById('f-id').value = item.id;
+            document.getElementById('f-ref').value = item.ref;
+            document.getElementById('f-updated').value = item.updated;
+            document.getElementById('f-title').value = item.title;
+            document.getElementById('f-items').value = item.items;
+            document.getElementById('f-status').value = item.status;
+            openModal('modal-fail');
+        }
+
+        function saveFail(e) {
+            e.preventDefault();
+            const id = document.getElementById('f-id').value;
+            const payload = {
+                ref: document.getElementById('f-ref').value,
+                updated: document.getElementById('f-updated').value,
+                title: document.getElementById('f-title').value,
+                items: document.getElementById('f-items').value,
+                status: document.getElementById('f-status').value
+            };
+            if (id) {
+                const idx = appData.failInduk.findIndex(f => f.id == id);
+                if (idx !== -1) appData.failInduk[idx] = { ...appData.failInduk[idx], ...payload };
+            } else {
+                appData.failInduk.push({ id: Date.now(), ...payload });
+            }
+            saveData();
+            renderFailDokumentasi();
+            closeModal('modal-fail');
+            showToast('Rekod fail induk dikemaskini.');
+        }
+
+        function deleteFail(id) {
+            if (!requireAdmin()) return;
+            appData.failInduk = appData.failInduk.filter(f => f.id !== id);
+            saveData();
+            renderFailDokumentasi();
+        }
+
+        function openSpiModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('spi-code').value = '';
+            document.getElementById('spi-title').value = '';
+            openModal('modal-spi');
+        }
+
+        function saveSpi(e) {
+            e.preventDefault();
+            appData.spiList.push({
+                id: Date.now(),
+                code: document.getElementById('spi-code').value,
+                title: document.getElementById('spi-title').value
+            });
+            saveData();
+            renderFailDokumentasi();
+            closeModal('modal-spi');
+            showToast('Rekod Pekeliling Ikhtisas ditambah.');
+        }
+
+        function deleteSpi(id) {
+            if (!requireAdmin()) return;
+            appData.spiList = appData.spiList.filter(s => s.id !== id);
+            saveData();
+            renderFailDokumentasi();
+        }
+
+        function openReportLogModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('rl-title').value = '';
+            document.getElementById('rl-pic').value = '';
+            document.getElementById('rl-status').value = 'Disahkan Pentadbir';
+            openModal('modal-report-log');
+        }
+
+        function saveReportLog(e) {
+            e.preventDefault();
+            appData.reportLogs.push({
+                id: Date.now(),
+                title: document.getElementById('rl-title').value,
+                pic: document.getElementById('rl-pic').value,
+                status: document.getElementById('rl-status').value
+            });
+            saveData();
+            renderFailDokumentasi();
+            closeModal('modal-report-log');
+            showToast('Rekod laporan program ditambah.');
+        }
+
+        function deleteReportLog(id) {
+            if (!requireAdmin()) return;
+            appData.reportLogs = appData.reportLogs.filter(r => r.id !== id);
+            saveData();
+            renderFailDokumentasi();
+        }
+
+        // ==========================================
+        // MODUL 7: PROGRAM AKADEMIK & INTERVENSI
+        // ==========================================
+        function renderIntervensi() {
+            const grid = document.getElementById('intervensi-cards-grid');
+            if (!grid) return;
+            const filter = document.getElementById('intervensi-filter')?.value || 'ALL';
+            const list = appData.intervensi.filter(item => filter === 'ALL' || item.category === filter);
+
+            grid.innerHTML = list.map(item => {
+                let badgeClass = 'bg-amber-50 text-amber-800 border-amber-200';
+                if (item.status === 'Selesai') badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                if (item.status === 'Perancangan') badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+
+                return `
+                <div class="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/40 hover:border-royal-200 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded bg-royal-50 text-royal-800 border border-royal-100 text-[10px] font-bold uppercase tracking-wider">
+                                ${item.category}
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">${item.status}</span>
+                                ${isAdmin ? `
+                                <button onclick="editIntervensi(${item.id})" class="p-1 text-slate-400 hover:text-royal-700 rounded no-print" title="Edit">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="deleteIntervensi(${item.id})" class="p-1 text-slate-400 hover:text-red-600 rounded no-print" title="Padam">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>` : ''}
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mt-2">${item.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-slate-700">Sasaran:</span> ${item.target}</p>
+                        <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-slate-700">Impak / Kemajuan:</span> ${item.impact}</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Penyelaras: <strong class="text-slate-700">${item.pic}</strong></span>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openIntervensiModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('modal-intervensi-title').textContent = 'Tambah Program Akademik / Intervensi';
+            document.getElementById('int-id').value = '';
+            document.getElementById('int-title').value = '';
+            document.getElementById('int-category').value = 'Intervensi Pemulihan';
+            document.getElementById('int-pic').value = '';
+            document.getElementById('int-target').value = '';
+            document.getElementById('int-status').value = 'Sedang Berjalan';
+            document.getElementById('int-impact').value = '';
+            openModal('modal-intervensi');
+        }
+
+        function editIntervensi(id) {
+            if (!requireAdmin()) return;
+            const item = appData.intervensi.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('modal-intervensi-title').textContent = 'Edit Program Akademik / Intervensi';
+            document.getElementById('int-id').value = item.id;
+            document.getElementById('int-title').value = item.title;
+            document.getElementById('int-category').value = item.category;
+            document.getElementById('int-pic').value = item.pic;
+            document.getElementById('int-target').value = item.target;
+            document.getElementById('int-status').value = item.status;
+            document.getElementById('int-impact').value = item.impact;
+            openModal('modal-intervensi');
+        }
+
+        function saveIntervensi(e) {
+            e.preventDefault();
+            const id = document.getElementById('int-id').value;
+            const payload = {
+                title: document.getElementById('int-title').value,
+                category: document.getElementById('int-category').value,
+                pic: document.getElementById('int-pic').value,
+                target: document.getElementById('int-target').value,
+                status: document.getElementById('int-status').value,
+                impact: document.getElementById('int-impact').value
+            };
+            if (id) {
+                const idx = appData.intervensi.findIndex(x => x.id == id);
+                if (idx !== -1) appData.intervensi[idx] = { ...appData.intervensi[idx], ...payload };
+                showToast('Program akademik / intervensi dikemaskini.');
+            } else {
+                appData.intervensi.push({ id: Date.now(), ...payload });
+                showToast('Program akademik / intervensi ditambah.');
+            }
+            saveData();
+            renderIntervensi();
+            closeModal('modal-intervensi');
+        }
+
+        function deleteIntervensi(id) {
+            if (!requireAdmin()) return;
+            appData.intervensi = appData.intervensi.filter(x => x.id !== id);
+            saveData();
+            renderIntervensi();
+        }
+
+        // ==========================================
         // RENDER & LOGIK MODUL 5: TAKWIM & TEMPLAT
         // ==========================================
         const MALAY_MONTHS = ['JANUARI', 'FEBRUARI', 'MAC', 'APRIL', 'MEI', 'JUN', 'JULAI', 'OGOS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DISEMBER'];
@@ -2417,6 +3658,293 @@ SK Seri Chantek, Batu Pahat.`;
         }
 
         // ==========================================
+        // MODUL 8: ANALISIS PBD, GURU KELAS & PAUTAN
+        // ==========================================
+        function renderPbdAndClassData() {
+            const pbdGrid = document.getElementById('pbd-headcount-grid');
+            if (pbdGrid) {
+                pbdGrid.innerHTML = (appData.pbdStats || []).map(s => {
+                    const pct = Math.min(100, Math.round((s.pass / (s.total || 1)) * 100));
+                    return `
+                    <div class="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/40">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h4 class="font-bold text-slate-900 text-sm">${s.subject}</h4>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">${pct}% Menguasai</span>
+                                ${isAdmin ? `
+                                <button onclick="editPbdStat(${s.id})" class="p-1 text-slate-400 hover:text-royal-700 rounded no-print" title="Edit">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>` : ''}
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden flex mb-2.5">
+                            <div class="bg-emerald-500 h-full" style="width: ${pct}%"></div>
+                            <div class="bg-amber-400 h-full" style="width: ${100 - pct}%"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-[11px] mb-2">
+                            <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
+                                <span class="text-slate-400 block">Jumlah</span>
+                                <strong class="text-slate-800">${s.total} Murid</strong>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-emerald-50/60 border border-emerald-100">
+                                <span class="text-emerald-700 block">TP3 – TP6</span>
+                                <strong class="text-emerald-800">${s.pass} Murid</strong>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-amber-50/60 border border-amber-100">
+                                <span class="text-amber-700 block">TP1 – TP2</span>
+                                <strong class="text-amber-800">${s.intervene} Murid</strong>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-600">${s.note}</p>
+                    </div>`;
+                }).join('');
+            }
+
+            const gkTbody = document.getElementById('guru-kelas-tbody');
+            if (gkTbody) {
+                gkTbody.innerHTML = (appData.guruKelas || []).map(g => `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-4 font-bold text-royal-800 whitespace-nowrap">${g.className}</td>
+                        <td class="py-2.5 px-4 font-semibold text-slate-800">${g.main}</td>
+                        <td class="py-2.5 px-4 text-slate-600">${g.assist}</td>
+                        ${isAdmin ? `
+                        <td class="py-2.5 px-4 text-right no-print">
+                            <button onclick="editGuruKelas(${g.id})" class="p-1 text-slate-400 hover:text-royal-700 rounded" title="Edit">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </td>` : ''}
+                    </tr>
+                `).join('');
+            }
+
+            const qlList = document.getElementById('quick-links-list');
+            if (qlList) {
+                qlList.innerHTML = (appData.quickLinks || []).map(q => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:border-royal-300 transition-colors">
+                        <a href="${q.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-xs font-semibold text-royal-800 hover:underline flex-1">
+                            <i data-lucide="globe" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                            <span>${q.title}</span>
+                        </a>
+                        ${isAdmin ? `
+                        <button onclick="deleteQuickLink(${q.id})" class="p-1 text-slate-400 hover:text-red-600 no-print" title="Padam">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>` : ''}
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function openPbdStatModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('ps-id').value = '';
+            document.getElementById('ps-subject').value = '';
+            document.getElementById('ps-total').value = 210;
+            document.getElementById('ps-pass').value = 190;
+            document.getElementById('ps-intervene').value = 20;
+            document.getElementById('ps-note').value = '';
+            openModal('modal-pbd-stat');
+        }
+
+        function editPbdStat(id) {
+            if (!requireAdmin()) return;
+            const item = appData.pbdStats.find(s => s.id === id);
+            if (!item) return;
+            document.getElementById('ps-id').value = item.id;
+            document.getElementById('ps-subject').value = item.subject;
+            document.getElementById('ps-total').value = item.total;
+            document.getElementById('ps-pass').value = item.pass;
+            document.getElementById('ps-intervene').value = item.intervene;
+            document.getElementById('ps-note').value = item.note;
+            openModal('modal-pbd-stat');
+        }
+
+        function savePbdStat(e) {
+            e.preventDefault();
+            const id = document.getElementById('ps-id').value;
+            const payload = {
+                subject: document.getElementById('ps-subject').value,
+                total: parseInt(document.getElementById('ps-total').value, 10) || 1,
+                pass: parseInt(document.getElementById('ps-pass').value, 10) || 0,
+                intervene: parseInt(document.getElementById('ps-intervene').value, 10) || 0,
+                note: document.getElementById('ps-note').value
+            };
+            if (id) {
+                const idx = appData.pbdStats.findIndex(s => s.id == id);
+                if (idx !== -1) appData.pbdStats[idx] = { ...appData.pbdStats[idx], ...payload };
+            } else {
+                appData.pbdStats.push({ id: Date.now(), ...payload });
+            }
+            saveData();
+            renderPbdAndClassData();
+            closeModal('modal-pbd-stat');
+            showToast('Rekod analisis PBD dikemaskini.');
+        }
+
+        function openGuruKelasModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('gk-id').value = '';
+            document.getElementById('gk-class').value = '';
+            document.getElementById('gk-main').value = '';
+            document.getElementById('gk-assist').value = '';
+            openModal('modal-guru-kelas');
+        }
+
+        function editGuruKelas(id) {
+            if (!requireAdmin()) return;
+            const item = appData.guruKelas.find(g => g.id === id);
+            if (!item) return;
+            document.getElementById('gk-id').value = item.id;
+            document.getElementById('gk-class').value = item.className;
+            document.getElementById('gk-main').value = item.main;
+            document.getElementById('gk-assist').value = item.assist;
+            openModal('modal-guru-kelas');
+        }
+
+        function saveGuruKelas(e) {
+            e.preventDefault();
+            const id = document.getElementById('gk-id').value;
+            const payload = {
+                className: document.getElementById('gk-class').value,
+                main: document.getElementById('gk-main').value.toUpperCase(),
+                assist: document.getElementById('gk-assist').value.toUpperCase()
+            };
+            if (id) {
+                const idx = appData.guruKelas.findIndex(g => g.id == id);
+                if (idx !== -1) appData.guruKelas[idx] = { ...appData.guruKelas[idx], ...payload };
+            } else {
+                appData.guruKelas.push({ id: Date.now(), ...payload });
+            }
+            saveData();
+            renderPbdAndClassData();
+            closeModal('modal-guru-kelas');
+            showToast('Senarai guru kelas dikemaskini.');
+        }
+
+        function openQuickLinkModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('ql-title').value = '';
+            document.getElementById('ql-url').value = '';
+            openModal('modal-quick-link');
+        }
+
+        function saveQuickLink(e) {
+            e.preventDefault();
+            appData.quickLinks.push({
+                id: Date.now(),
+                title: document.getElementById('ql-title').value,
+                url: document.getElementById('ql-url').value
+            });
+            saveData();
+            renderPbdAndClassData();
+            closeModal('modal-quick-link');
+            showToast('Pautan pantas ditambah.');
+        }
+
+        function deleteQuickLink(id) {
+            if (!requireAdmin()) return;
+            appData.quickLinks = appData.quickLinks.filter(q => q.id !== id);
+            saveData();
+            renderPbdAndClassData();
+        }
+
+        // ==========================================
+        // SANDARAN DATA (BACKUP/RESTORE) & FAIL PENUH
+        // ==========================================
+        function exportBackupJson() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Sandaran_eKurikulum_SKSC_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Fail sandaran data (.JSON) berjaya dimuat turun.');
+        }
+
+        function triggerImportJson() {
+            document.getElementById('import-json-input').click();
+        }
+
+        function handleImportJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && imported.schoolProfile && imported.panitia) {
+                        appData = { ...JSON.parse(JSON.stringify(defaultData)), ...imported };
+                        saveData();
+                        renderAll();
+                        showToast('Data berjaya dipulihkan daripada fail sandaran!');
+                    } else {
+                        showToast('Format fail sandaran tidak sah.');
+                    }
+                } catch (err) {
+                    showToast('Ralat membaca fail sandaran JSON.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function downloadFullIndukWord() {
+            const sp = appData.schoolProfile;
+            const panitiaRows = appData.panitia.map((p, i) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${i + 1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.subject}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.head}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.desc || ''}</td></tr>`).join('');
+            const takwimRows = appData.takwim.map((t, i) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${i + 1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${t.date}</td><td style="border:1px solid #cbd5e1;padding:4px;">${t.title}</td><td style="border:1px solid #cbd5e1;padding:4px;">${t.pic}</td></tr>`).join('');
+            const obsRows = appData.pencerapan.map((o, i) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${i + 1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${o.teacher}</td><td style="border:1px solid #cbd5e1;padding:4px;">${o.subject}</td><td style="border:1px solid #cbd5e1;padding:4px;">${o.observer}</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${o.fasa1} (${o.tarikhFasa1 || '-'})</td></tr>`).join('');
+
+            const docHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Fail Induk Kurikulum ${sp.name}</title></head>
+                <body style="font-family:Arial,sans-serif;font-size:10pt;line-height:1.4;">
+                    <div style="text-align:center;border:2px solid #1e3a8a;padding:24px;margin-bottom:18px;">
+                        <h1 style="color:#1e3a8a;margin-bottom:4px;">FAIL INDUK UNIT PENGURUSAN KURIKULUM</h1>
+                        <h2 style="margin:4px 0;">${sp.name} (${sp.code})</h2>
+                        <p style="margin:2px 0;">${sp.address}</p>
+                        <p style="margin:2px 0;">Tel: ${sp.phone} | E-mel: ${sp.email} | ${sp.ppd}</p>
+                        <p style="margin-top:14px;font-weight:bold;">NO. RUJUKAN FAIL: JBA0010.600-1/1</p>
+                    </div>
+                    <h3>1. CARTA JAWATANKUASA INDUK KURIKULUM</h3>
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+                        <tr><td style="border:1px solid #cbd5e1;padding:5px;width:35%;"><strong>Pengerusi (Guru Besar)</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${sp.gb}</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:5px;"><strong>Timbalan Pengerusi (GPK Pentadbiran)</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${sp.gpk1}</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:5px;"><strong>Naib Pengerusi 1 (GPK HEM)</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${sp.gpkhem}</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:5px;"><strong>Naib Pengerusi 2 (GPK Kokurikulum)</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${sp.gpkkoko}</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:5px;"><strong>Setiausaha Kurikulum</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${sp.su}</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:5px;"><strong>Setiausaha PBD & UASA</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${sp.supbd}</td></tr>
+                    </table>
+                    <h3>2. SENARAI KETUA PANITIA & PENYELARAS KURIKULUM</h3>
+                    <table style="width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:16px;">
+                        <thead><tr style="background:#1e3a8a;color:#fff;"><th style="border:1px solid #cbd5e1;padding:4px;">Bil</th><th style="border:1px solid #cbd5e1;padding:4px;">Jawatan / Panitia</th><th style="border:1px solid #cbd5e1;padding:4px;">Nama Guru Dilantik</th><th style="border:1px solid #cbd5e1;padding:4px;">Bidang Tugas</th></tr></thead>
+                        <tbody>${panitiaRows}</tbody>
+                    </table>
+                    <br clear="all" style="page-break-before:always" />
+                    <h3>3. TAKWIM UNIT PENGURUSAN KURIKULUM</h3>
+                    <table style="width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:16px;">
+                        <thead><tr style="background:#1e3a8a;color:#fff;"><th style="border:1px solid #cbd5e1;padding:4px;">Bil</th><th style="border:1px solid #cbd5e1;padding:4px;">Tarikh</th><th style="border:1px solid #cbd5e1;padding:4px;">Program / Mesyuarat</th><th style="border:1px solid #cbd5e1;padding:4px;">Penyelaras</th></tr></thead>
+                        <tbody>${takwimRows}</tbody>
+                    </table>
+                    <h3>4. JADUAL PENCERAPAN PdPc (SK@S STANDARD 4)</h3>
+                    <table style="width:100%;border-collapse:collapse;font-size:9pt;">
+                        <thead><tr style="background:#1e3a8a;color:#fff;"><th style="border:1px solid #cbd5e1;padding:4px;">Bil</th><th style="border:1px solid #cbd5e1;padding:4px;">Nama Guru</th><th style="border:1px solid #cbd5e1;padding:4px;">Subjek</th><th style="border:1px solid #cbd5e1;padding:4px;">Pencerap</th><th style="border:1px solid #cbd5e1;padding:4px;">Fasa 1</th></tr></thead>
+                        <tbody>${obsRows}</tbody>
+                    </table>
+                </body></html>`;
+
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Fail_Induk_Kurikulum_Lengkap_SK_Seri_Chantek.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Kompilasi Fail Induk Kurikulum Penuh (.DOC) dimuat turun.');
+        }
+
+        // ==========================================
         // UTILITI UMUM (MODAL, SALIN, CETAK)
         // ==========================================
         function openModal(id) {
@@ -2456,9 +3984,14 @@ SK Seri Chantek, Batu Pahat.`;
             renderTodos();
             generateNoticePreview();
             renderMeetings();
+            renderMeetingAttendance();
             renderPanitia();
             renderPencerapan();
+            renderExams();
             renderTakwim();
+            renderFailDokumentasi();
+            renderIntervensi();
+            renderPbdAndClassData();
             lucide.createIcons();
         }
 
